@@ -112,6 +112,9 @@ class Base58XmrDecoder:
 
         Returns:
             bytes: Decoded bytes
+
+        Raises:
+            ValueError: If the string is not a valid Base58 Monero format
         """
         dec = b""
 
@@ -151,5 +154,11 @@ class Base58XmrDecoder:
 
         Returns:
             bytes: Unpadded bytes
+
+        Raises:
+            ValueError: If the decoded bytes do not fit into the specified length
         """
+        # The discarded bytes shall be only padding, otherwise the block is overflowed
+        if any(dec_bytes[:-unpad_len]):
+            raise ValueError("Invalid block (overflow)")
         return dec_bytes[len(dec_bytes) - unpad_len:len(dec_bytes)]
