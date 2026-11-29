@@ -158,6 +158,8 @@ TEST_VECT_DEC_INVALID = [
     "4Hk2skWFnHVTzuzmJPSiWGQmBYC1Z21yTQXQuDWv4MZm6qBnA4CCMXVgsjoFRmGkATR8yeytc2tFJKgvKz1Bbhj5UfNPmhK",
     # Invalid checksum
     "483MrwgmB1yTzuzmJPSiWGQmBYC1Z21yTQXQuDWv4MZm6qBnA4CCMXVgsjoFRmGkATR8yeytc2tFJKgvKz1Bbhj5Uh988pj",
+    # Invalid encoding (overflowed block)
+    "nwZZRbK2qWPTzuzmJPSiWGQmBYC1Z21yTQXQuDWv4MZm6qBnA4CCMXVgsjoFRmGkATR8yeytc2tFJKgvKz1Bbhj5UhSCham",
     # Invalid public key
     "49bLMVdRMSJfxBsdwA9mPRYgLCSmjvCbgHMxui5r4jmj1LQpYRHLDVMNEfHn9sgxyxB7Str2eEDfSV6yciUAXZWV1PC7Fsy",
     # Invalid length

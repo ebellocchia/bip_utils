@@ -86,6 +86,14 @@ TEST_VECT = [
     }
 ]
 
+# Tests for decoding with overflowed blocks
+TEST_VECT_DEC_OVERFLOW = [
+    "zz",
+    "zzzzzzz",
+    "zzzzzzzzzzz",
+    "nwZZRbK2qWP",
+]
+
 
 #
 # Tests
@@ -106,4 +114,6 @@ class Base58XmrTests(unittest.TestCase):
     # Test invalid calls to decode
     def test_invalid_decode(self):
         for test in TEST_VECT_DEC_INVALID:
+            self.assertRaises(ValueError, Base58XmrDecoder.Decode, test)
+        for test in TEST_VECT_DEC_OVERFLOW:
             self.assertRaises(ValueError, Base58XmrDecoder.Decode, test)
