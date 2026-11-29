@@ -123,6 +123,8 @@ TEST_VECT_DEC_INVALID = [
     "FmCUHyh",
     "8MMy4wnpFvihvt",
     "4EmqGiXr8GR26GQ5YYJvLGRDKbLt81wPX7NjKZxmkqynthb38uRk6dV1zdWuJA",
+    "FHnt4NL7yPY5YeDB7F2UeAriEKmcYB5EeF5w4kUs5TtWdpaQcFFkP2yK6vTC6xB",
+    "2657WMsDfac6hPW4myAqgdBm9USwG9ZChxyYZ9C7Fjk7qLrrRU5cSzeMN86o8kHwQ",
 ]
 
 

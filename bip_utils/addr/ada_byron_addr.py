@@ -141,10 +141,12 @@ class _AdaByronAddrAttrs(NamedTuple):
                 or (len(attrs_dict) != 0 and 1 not in attrs_dict and 2 not in attrs_dict)
                 or not all(isinstance(val, bytes) for val in attrs_dict.values())):
             raise ValueError("Invalid address attributes")
-        return cls(
-            cbor2.loads(attrs_dict[1]) if 1 in attrs_dict else None,    # type: ignore [arg-type]
-            cbor2.loads(attrs_dict[2]) if 2 in attrs_dict else None     # type: ignore [arg-type]
-        )
+        hd_path_enc_bytes = cbor2.loads(attrs_dict[1]) if 1 in attrs_dict else None
+        network_magic = cbor2.loads(attrs_dict[2]) if 2 in attrs_dict else None
+        if ((1 in attrs_dict and not isinstance(hd_path_enc_bytes, bytes))
+                or (2 in attrs_dict and not isinstance(network_magic, int))):
+            raise ValueError("Invalid address attributes")
+        return cls(hd_path_enc_bytes, network_magic)
 
     def ToDict(self) -> Dict[int, bytes]:
         """
