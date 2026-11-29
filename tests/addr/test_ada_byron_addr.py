@@ -118,6 +118,13 @@ TEST_VECT_DEC_INVALID = [
     # Invalid lengths
     "3Bf3BWfUXmSDiwn4LNDEAZJ4TWtvjubuo2FGMyrR5BxoAopTRDy7eFDAp2",
     "jYTLseJK1m4sWU7ba8ryVbZ2FwAoYyRAyPTxKLMiQ3wtR7XaEJ6pYZ1cAyY9",
+    # Invalid CBOR item types
+    "1",
+    "FmCUHyh",
+    "8MMy4wnpFvihvt",
+    "4EmqGiXr8GR26GQ5YYJvLGRDKbLt81wPX7NjKZxmkqynthb38uRk6dV1zdWuJA",
+    "FHnt4NL7yPY5YeDB7F2UeAriEKmcYB5EeF5w4kUs5TtWdpaQcFFkP2yK6vTC6xB",
+    "2657WMsDfac6hPW4myAqgdBm9USwG9ZChxyYZ9C7Fjk7qLrrRU5cSzeMN86o8kHwQ",
 ]
 
 
