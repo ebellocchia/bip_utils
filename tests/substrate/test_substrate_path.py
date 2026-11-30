@@ -80,6 +80,18 @@ TEST_VECT_PATH_ELEM = [
         "is_hard": False,
         "chain_code": b"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
     },
+    # Numeric character that is not a decimal digit, it shall be encoded as a string
+    {
+        "elem": "/\u00b2",
+        "is_hard": False,
+        "chain_code": b"08c2b20000000000000000000000000000000000000000000000000000000000",
+    },
+    # Decimal digit that is not ASCII, it shall be encoded as a string
+    {
+        "elem": "/٣",
+        "is_hard": False,
+        "chain_code": b"08d9a30000000000000000000000000000000000000000000000000000000000",
+    },
 ]
 
 # Tests for paths

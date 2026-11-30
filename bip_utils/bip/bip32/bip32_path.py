@@ -240,8 +240,8 @@ class Bip32PathParser:
         if is_hardened:
             path_elem = path_elem[:-1]
 
-        # The remaining string shall be numeric
-        if not path_elem.isnumeric():
+        # The remaining string shall be numeric (only ASCII digits)
+        if not (path_elem.isascii() and path_elem.isdecimal()):
             raise Bip32PathError(f"Invalid path element ({path_elem})")
 
         return int(path_elem) if not is_hardened else Bip32KeyIndex.HardenIndex(int(path_elem))
