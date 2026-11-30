@@ -149,8 +149,8 @@ class SubstratePathElem:
             SubstratePathError: If path is a number bigger than 256-bit
         """
 
-        # Integer
-        if self.m_elem.isdecimal():
+        # Integer (only ASCII digits, like polkadot.js and sp-core)
+        if self.m_elem.isascii() and self.m_elem.isdecimal():
             bit_len = int(self.m_elem).bit_length()
 
             # Find the correct scale encoder

@@ -177,6 +177,9 @@ TEST_VECT_PATH_INVALID = [
     # Numeric characters that are not decimal digits
     "m/\u00b2",
     "m/0/\u00bd'",
+    # Decimal digits that are not ASCII
+    "m/\u0663",
+    "m/0/\uff13'",
 ]
 
 
