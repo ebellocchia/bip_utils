@@ -174,6 +174,9 @@ TEST_VECT_PATH_INVALID = [
     "0/a/1",
     "0/1/4294967296",
     "0/1/-1",
+    # Numeric characters that are not decimal digits
+    "m/\u00b2",
+    "m/0/\u00bd'",
 ]
 
 
