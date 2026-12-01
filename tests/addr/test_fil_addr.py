@@ -73,6 +73,7 @@ TEST_VECT_DEC_INVALID = [
     # Invalid checksum
     "f1y7pzdgdbeuuhazhrreys26a22fcv4ycjpi6hrxa",
     # Invalid lengths
+    "f",
     "f1y7pzdgdbeuuhazhrreys26a22fcv4ycjrxwpq",
     "f1y7pzdgdbeuuhazhrreys26a22fcv4ycjlelq3qtb",
 ]
