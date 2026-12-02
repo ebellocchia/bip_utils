@@ -51,17 +51,17 @@ TEST_VECT = [
         "lang": TonLanguages.ENGLISH,
     },
     {
-        "mnemonic": "enlist rhythm fortune stove enact effort step labor myself brand clay exercise easy copper chaos gospel holiday enrich stuff twist cement oblige core travel",
+        "mnemonic": "cube note entry boost security canyon near focus oxygen brain depart goose differ invite van galaxy logic slogan garden innocent nerve alert immune alert",
         "passphrase": "test",
-        "seed_hd": b"f841fb6cf6dbd4fb2d6783057802253b21980f0a96d55f44dbf20725e648fe4b08bf2378a819d8fddf44cc9b1364483a767134abfa442f8e0c29ad8a91935d1f",
-        "seed_priv": b"2ae1035120d67a1fa6f69f5c816efcbb9bcbcfb778424dc30a3cbb24612ed3d25d55e30110ceecc5d63503d1410ac8be10eb020d6707c4af9274b337e4f1b08d",
+        "seed_hd": b"a1067b8bbf5e7ac4b742b1a8c56a58679024c90c292227b167f6f9a057b02e04ca1ffc0a6cdeed49a3c5cb68d0bf5ff98adcf653041e28f8f903cd3625d675d0",
+        "seed_priv": b"c906ba27f54421d6145fbe026e44e2502324d8b2824362688d771bc9b2c57a041fac07dc65c4e73a0a5b1753541f0f3d248ec6a9a443f23ea34e34e15ff50bd5",
         "lang": TonLanguages.ENGLISH,
     },
     {
-        "mnemonic": "wasp salad dice grit crew legal address peanut kingdom demise park patrol caution search usual stumble author inside ginger announce track reunion walnut sausage",
+        "mnemonic": "retreat slim repair prevent blame brick net hello resist welcome wheat banner atom cluster current run divide coast use blame mango absent truly captain",
         "passphrase": "test",
-        "seed_hd": b"f28193511e5c784674de0652d41d6625064483aa05eca360c55e44572f013a4ead501144dfbb42aad75340824307d34641d2a8091d41f4fce7def987ff954b68",
-        "seed_priv": b"2566dacf043a453fc142b7cbdd047001683e79d0df759aa6a841b5077bf7008b2fe71fde062126384e36da9a37c9790467ea1d51d2297d5d9297f13460827d99",
+        "seed_hd": b"3c7b890418e2c53ab448cad96f7b7c8d37911fedb7547f2e2a9256b88f4d6b518b3d5609239c29b6ac012dfa4ed565d27d8a03e55c4bfa27f1497412d66a47e3",
+        "seed_priv": b"08d0acbf2d2320729e54945d456de03d689f152f3791ac120dcff1b6973c1070f0aab7d670c5d57fc412e67963f6ef9553e19460b4babc4edd59008c417666b4",
         "lang": TonLanguages.ENGLISH,
     },
 ]
@@ -138,6 +138,11 @@ class TonMnemonicTests(unittest.TestCase):
         mnemonic = TonMnemonicGenerator().FromWordsNumber(TonWordsNum.WORDS_NUM_24, "test")
         self.assertFalse(TonMnemonicValidator().IsValid(mnemonic))
         self.assertRaises(ValueError, TonSeedGenerator, mnemonic)
+
+        # A passphrase mnemonic shall not be valid with a different passphrase
+        mnemonic = TEST_VECT[2]["mnemonic"]
+        self.assertFalse(TonMnemonicValidator().IsValid(mnemonic, "wrong"))
+        self.assertRaises(ValueError, TonSeedGenerator, mnemonic, "wrong")
 
     # Tests invalid mnemonic
     def test_invalid_mnemonic(self):

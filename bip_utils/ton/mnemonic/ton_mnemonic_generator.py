@@ -94,10 +94,9 @@ class TonMnemonicGenerator:
             mnemonic = " ".join(mnemonic_array)
 
             # Stop if generated mnemonic is valid
-            if passphrase:
-                if TonSeedUtils.IsPasswordNeeded(mnemonic):
-                    return TonMnemonic(mnemonic_array)
-            elif TonSeedUtils.IsBasicSeed(TonSeedUtils.GetEntropyBytes(mnemonic, passphrase)):
+            if passphrase and not TonSeedUtils.IsPasswordNeeded(mnemonic):
+                continue
+            if TonSeedUtils.IsBasicSeed(TonSeedUtils.GetEntropyBytes(mnemonic, passphrase)):
                 return TonMnemonic(mnemonic_array)
 
         raise ValueError("Unable to generate a valid mnemonic")
