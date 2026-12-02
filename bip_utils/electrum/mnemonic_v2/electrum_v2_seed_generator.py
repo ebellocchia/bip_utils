@@ -21,6 +21,7 @@
 """Module for Electrum v2 mnemonic seed generation."""
 
 # Imports
+import unicodedata
 from typing import Optional, Union
 
 from bip_utils.electrum.mnemonic_v2.electrum_v2_mnemonic import ElectrumV2Languages, ElectrumV2Mnemonic
@@ -76,7 +77,10 @@ class ElectrumV2SeedGenerator:
         Returns:
             bytes: Generated seed
         """
-        salt = StringUtils.NormalizeNfkd(ElectrumV2SeedGeneratorConst.SEED_SALT_MOD + passphrase)
+        # Like Electrum, lowercase the passphrase and remove accents and extra whitespace
+        passphrase = StringUtils.NormalizeNfkd(passphrase).lower()
+        passphrase = " ".join("".join(c for c in passphrase if not unicodedata.combining(c)).split())
+        salt = ElectrumV2SeedGeneratorConst.SEED_SALT_MOD + passphrase
         return Pbkdf2HmacSha512.DeriveKey(self.m_mnemonic.ToStr(),
                                           salt,
                                           ElectrumV2SeedGeneratorConst.SEED_PBKDF2_ROUNDS)
