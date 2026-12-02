@@ -80,8 +80,8 @@ class TonMnemonicValidator:
             except ValueError:
                 return False
         # Check seed
-        if passphrase:
-            return TonSeedUtils.IsPasswordNeeded(mnemonic_obj.ToStr())
+        if passphrase and not TonSeedUtils.IsPasswordNeeded(mnemonic_obj.ToStr()):
+            return False
         return TonSeedUtils.IsBasicSeed(TonSeedUtils.GetEntropyBytes(mnemonic_obj.ToStr(), passphrase))
 
     def Validate(self,
