@@ -183,14 +183,20 @@ class Bech32DecoderBase(ABC):
     def _DecodeBech32(cls,
                       bech_str: str,
                       sep: str,
-                      checksum_len: int) -> Tuple[str, List[int]]:
+                      checksum_len: int,
+                      min_data_len: Optional[int] = None) -> Tuple[str, List[int]]:
         """
         Decode and validate a Bech32 string, determining its HRP and data.
 
         Args:
-            bech_str (str)    : Bech32 string
-            sep (str)         : Bech32 separator
-            checksum_len (int): Checksum length
+            bech_str (str)               : Bech32 string
+            sep (str)                    : Bech32 separator
+            checksum_len (int)           : Checksum length
+            min_data_len (int, optional) : Minimum length of the data part (checksum included).
+                                           If not specified, it defaults to the checksum length, i.e. an
+                                           empty payload is allowed (BIP-173 permits it, e.g. "A12UEL5L").
+                                           Encodings that mandate a payload (e.g. a witness/net version)
+                                           shall set it to a higher value.
 
         Returns:
             tuple[str, list[int]]: HRP (index 0) and data part (index 1)
@@ -199,6 +205,8 @@ class Bech32DecoderBase(ABC):
             ValueError: If the string is not valid
             Bech32ChecksumError: If the checksum is not valid
         """
+        if min_data_len is None:
+            min_data_len = checksum_len
 
         # Check string length and case
         if AlgoUtils.IsStringMixed(bech_str):
@@ -219,7 +227,7 @@ class Bech32DecoderBase(ABC):
 
         # Get data and check it
         data_part = bech_str[sep_pos + 1:]
-        if (len(data_part) < (checksum_len + 1)
+        if (len(data_part) < min_data_len
                 or not all(x in Bech32BaseConst.CHARSET for x in data_part)):
             raise ValueError("Invalid bech32 format (data part not valid)")
 
