@@ -76,6 +76,16 @@ class Bech32Tests(unittest.TestCase):
             enc = Bech32Encoder.Encode(hrp, binascii.unhexlify(test["raw"]))
             self.assertEqual(test["encode"], enc)
 
+    # Test empty payload (BIP-173 allows a data part that is just the checksum)
+    def test_empty_payload(self):
+        # BIP-173 valid test vector "A12UEL5L" (HRP "a", empty data), lower and upper case
+        for addr in ("a12uel5l", "A12UEL5L"):
+            self.assertEqual(Bech32Decoder.Decode("a", addr), b"")
+        # The encoder itself produces an empty-payload string, so decoding shall round-trip it
+        enc = Bech32Encoder.Encode("a", b"")
+        self.assertEqual(enc, "a12uel5l")
+        self.assertEqual(Bech32Decoder.Decode("a", enc), b"")
+
     # Test invalid address
     def test_invalid_addr(self):
         for test in TEST_VECT_ADDR_INVALID:

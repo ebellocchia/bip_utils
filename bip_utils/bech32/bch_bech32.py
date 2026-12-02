@@ -193,10 +193,12 @@ class BchBech32Decoder(Bech32DecoderBase):
             Bech32ChecksumError: If the checksum is not valid
         """
 
-        # Decode string
+        # Decode string (a BitcoinCash address always carries a net version symbol, so the
+        # data part shall be at least one symbol longer than the checksum)
         hrp_got, data = cls._DecodeBech32(addr,
                                           BchBech32Const.SEPARATOR,
-                                          BchBech32Const.CHECKSUM_STR_LEN)
+                                          BchBech32Const.CHECKSUM_STR_LEN,
+                                          BchBech32Const.CHECKSUM_STR_LEN + 1)
 
         # Check HRP
         if hrp != hrp_got:

@@ -130,10 +130,12 @@ class SegwitBech32Decoder(Bech32DecoderBase):
             ValueError: If the bech32 string is not valid
         """
 
-        # Decode string
+        # Decode string (a segwit address always carries a witness version symbol, so the
+        # data part shall be at least one symbol longer than the checksum)
         hrp_got, data = cls._DecodeBech32(addr,
                                           SegwitBech32Const.SEPARATOR,
-                                          SegwitBech32Const.CHECKSUM_STR_LEN)
+                                          SegwitBech32Const.CHECKSUM_STR_LEN,
+                                          SegwitBech32Const.CHECKSUM_STR_LEN + 1)
         # Check HRP
         if hrp != hrp_got:
             raise ValueError(
