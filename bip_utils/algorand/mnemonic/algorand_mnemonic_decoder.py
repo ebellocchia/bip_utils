@@ -94,6 +94,10 @@ class AlgorandMnemonicDecoder(MnemonicDecoderBase):
         entropy_list = AlgorandMnemonicUtils.ConvertBits(word_indexes[:-1], 11, 8)
         # Cannot be None if the number of words is valid (checked at the beginning)
         assert entropy_list is not None
+        # The last byte only holds the padding bits of the last word, so it shall be zero
+        # (like the official Algorand SDKs, otherwise different mnemonics decode to the same key)
+        if entropy_list[-1] != 0:
+            raise ValueError("Invalid mnemonic (padding bits are not zero)")
         # Get back entropy bytes
         entropy_bytes = BytesUtils.FromList(entropy_list)[:-1]
 
