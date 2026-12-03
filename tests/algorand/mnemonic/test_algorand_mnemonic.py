@@ -117,6 +117,11 @@ TEST_VECT_MNEMONIC_INVALID = [
         "mnemonic": "abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon legend",
         "exception": MnemonicChecksumError,
     },
+    # Nonzero padding bits in the last entropy word (valid checksum, rejected by the official SDKs)
+    {
+        "mnemonic": "abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon absurd invest",
+        "exception": ValueError,
+    },
     # Not existent word
     {
         "mnemonic": "abandon abandon notexistent abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon invest",
