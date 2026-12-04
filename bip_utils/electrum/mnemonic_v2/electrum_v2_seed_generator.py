@@ -24,6 +24,7 @@
 from typing import Optional, Union
 
 from bip_utils.electrum.mnemonic_v2.electrum_v2_mnemonic import ElectrumV2Languages, ElectrumV2Mnemonic
+from bip_utils.electrum.mnemonic_v2.electrum_v2_mnemonic_utils import ElectrumV2MnemonicUtils
 from bip_utils.electrum.mnemonic_v2.electrum_v2_mnemonic_validator import ElectrumV2MnemonicValidator
 from bip_utils.utils.crypto import Pbkdf2HmacSha512
 from bip_utils.utils.misc import StringUtils
@@ -77,6 +78,6 @@ class ElectrumV2SeedGenerator:
             bytes: Generated seed
         """
         salt = StringUtils.NormalizeNfkd(ElectrumV2SeedGeneratorConst.SEED_SALT_MOD + passphrase)
-        return Pbkdf2HmacSha512.DeriveKey(self.m_mnemonic.ToStr(),
+        return Pbkdf2HmacSha512.DeriveKey(ElectrumV2MnemonicUtils.NormalizeMnemonic(self.m_mnemonic),
                                           salt,
                                           ElectrumV2SeedGeneratorConst.SEED_PBKDF2_ROUNDS)
