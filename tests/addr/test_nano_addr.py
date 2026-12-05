@@ -59,10 +59,31 @@ TEST_VECT = [
     },
 ]
 
+# Addresses with the legacy "xrb_" prefix (same public keys of TEST_VECT)
+TEST_VECT_DEC_LEGACY = [
+    {
+        "address_dec": b"63b14c2b966809da4b4f90c53ee12633be9f708cbd834eb24012f9306f3e8f4a",
+        "address_params": {},
+        "address": "xrb_1rxjbioset1bub7nz6879uikeexymxrashe5bts616qs83qmx5tcxoeox6ms",
+    },
+    {
+        "address_dec": b"1594ba7eecada3f311d52d84bc462a8398f4aac71d252cd4db79e946d5511f0d",
+        "address_params": {},
+        "address": "xrb_17enqbzgsdf5yeaxcde6qj54o1wrykoeg9b77mcfpyhbauco49rfwgzbact6",
+    },
+]
+
 # Tests for decoding with invalid strings
 TEST_VECT_DEC_INVALID = [
     # Invalid prefix
     "neno_1rxjbioset1bub7nz6879uikeexymxrashe5bts616qs83qmx5tcxoeox6ms",
+    "xrb1rxjbioset1bub7nz6879uikeexymxrashe5bts616qs83qmx5tcxoeox6ms",
+    # Invalid padding (legacy prefix)
+    "xrb_u4d4bju8fw7r138zgmqqb8npm6fue1j99f1zxiwgg8ahsnqdsfhsr6dyoimk",
+    # Invalid checksum (legacy prefix)
+    "xrb_17enqbzgsdf5yeaxcde6qj54o1wrykoeg9b77mcfpyhbauco49rfaiosbhq5",
+    # Invalid length (legacy prefix)
+    "xrb_7enqbzgsdf5yeaxcde6qj54o1wrykoeg9b77mcfpyhbauco49rfwgzbact6",
     # Invalid encoding
     "nano_1rxjbi0set1bub7nz6879uikeexymxrashe5bts616qs83qmx5tcxoeox6ms",
     "nano_17enqbzgsdf5yeaxcde6qj54o1wrykoeO9b77mcfpyhbauco49rfwgzbact6",
@@ -87,6 +108,10 @@ class NanoAddrTests(AddrBaseTests):
     # Test decode address
     def test_decode_addr(self):
         self._test_decode_addr(NanoAddrDecoder, TEST_VECT)
+
+    # Test decode address with the legacy prefix
+    def test_decode_addr_legacy_prefix(self):
+        self._test_decode_addr(NanoAddrDecoder, TEST_VECT_DEC_LEGACY)
 
     # Test invalid decoding
     def test_invalid_dec(self):
