@@ -44,6 +44,8 @@ class NanoAddrConst:
     PAYLOAD_PAD_DEC: bytes = b"\x00\x00\x00"
     # Payload padding (encoded)
     PAYLOAD_PAD_ENC: str = "1111"
+    # Legacy address prefix, still accepted when decoding
+    LEGACY_PREFIX: str = "xrb_"
 
 
 class _NanoAddrUtils:
@@ -87,9 +89,11 @@ class NanoAddrDecoder(IAddrDecoder):
             ValueError: If the address encoding is not valid
         """
 
-        # Validate and remove prefix
-        addr_no_prefix = AddrDecUtils.ValidateAndRemovePrefix(addr,
-                                                              CoinsConf.Nano.ParamByKey("addr_prefix"))
+        # Validate and remove prefix (the legacy one is accepted too)
+        prefix = (NanoAddrConst.LEGACY_PREFIX
+                  if addr.startswith(NanoAddrConst.LEGACY_PREFIX)
+                  else CoinsConf.Nano.ParamByKey("addr_prefix"))
+        addr_no_prefix = AddrDecUtils.ValidateAndRemovePrefix(addr, prefix)
         # Decode from base32
         addr_dec_bytes = Base32Decoder.Decode(NanoAddrConst.PAYLOAD_PAD_ENC + addr_no_prefix,
                                               NanoAddrConst.BASE32_ALPHABET)
