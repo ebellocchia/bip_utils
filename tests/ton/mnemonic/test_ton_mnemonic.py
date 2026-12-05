@@ -115,6 +115,18 @@ class TonMnemonicTests(unittest.TestCase):
             seed_priv = TonSeedGenerator(mnemonic, passphrase, lang).Generate()
             self.assertEqual(test["seed_priv"], binascii.hexlify(seed_priv))
 
+    # Test that the seed does not depend on case or extra whitespaces (ton-crypto lower cases the words)
+    def test_normalization(self):
+        for test in TEST_VECT:
+            mnemonic = "  " + test["mnemonic"].upper().replace(" ", "\n  ")
+            self.assertTrue(TonMnemonicValidator(test["lang"]).IsValid(mnemonic, test["passphrase"]))
+
+            seed_priv = TonSeedGenerator(mnemonic, test["passphrase"], test["lang"]).Generate()
+            self.assertEqual(test["seed_priv"], binascii.hexlify(seed_priv))
+
+            seed_hd = TonSeedGenerator(mnemonic, test["passphrase"], test["lang"]).Generate(TonSeedTypes.HD_KEY)
+            self.assertEqual(test["seed_hd"], binascii.hexlify(seed_hd))
+
     # Test mnemonic generator
     def test_generator(self):
         for lang in TonLanguages:

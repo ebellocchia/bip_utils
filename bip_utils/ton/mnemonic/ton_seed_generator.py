@@ -27,7 +27,7 @@ Reference: https://github.com/ton-org/ton-crypto/blob/master/src/mnemonic/mnemon
 from enum import Enum, auto, unique
 from typing import Union
 
-from bip_utils.ton.mnemonic.ton_mnemonic import TonLanguages
+from bip_utils.ton.mnemonic.ton_mnemonic import TonLanguages, TonMnemonic
 from bip_utils.ton.mnemonic.ton_mnemonic_validator import TonMnemonicValidator
 from bip_utils.ton.mnemonic.ton_seed_utils import TonSeedUtils
 from bip_utils.utils.mnemonic import Mnemonic
@@ -65,7 +65,8 @@ class TonSeedGenerator:
         Raises:
             ValueError: If the mnemonic is not valid
         """
-        mnemonic_str = mnemonic if isinstance(mnemonic, str) else mnemonic.ToStr()
+        # Normalize the words like ton-crypto, so the seed matches the validated mnemonic
+        mnemonic_str = (TonMnemonic.FromString(mnemonic) if isinstance(mnemonic, str) else mnemonic).ToStr()
         if not TonMnemonicValidator(lang).IsValid(mnemonic_str, passphrase):
             raise ValueError("Invalid mnemonic")
         self.m_mnemonic = mnemonic_str
