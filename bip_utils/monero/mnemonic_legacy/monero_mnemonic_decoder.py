@@ -100,7 +100,11 @@ class MoneroMnemonicDecoder(MnemonicDecoderBase):
         entropy_bytes = b""
         for i in range(len(words) // 3):
             word1, word2, word3 = words[i * 3:(i * 3) + 3]
-            entropy_bytes += MnemonicUtils.WordsToBytesChunk(word1, word2, word3, words_list, "little")
+            chunk_bytes = MnemonicUtils.WordsToBytesChunk(word1, word2, word3, words_list, "little")
+            # Each chunk shall fit in 4 bytes, like the Monero reference implementation
+            if len(chunk_bytes) != 4:
+                raise ValueError("Invalid mnemonic words")
+            entropy_bytes += chunk_bytes
 
         return entropy_bytes
 
