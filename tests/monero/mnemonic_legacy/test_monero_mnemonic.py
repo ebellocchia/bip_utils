@@ -254,6 +254,11 @@ TEST_VECT_MNEMONIC_INVALID = [
         "lang": None,
         "exception": ValueError,
     },
+    # Words chunk not fitting in 4 bytes
+    {
+        "mnemonic": "abbey zoom zones abbey abbey abbey abbey abbey abbey abbey abbey abbey abbey",
+        "exception": ValueError,
+    },
     # Wrong language
     {
         "mnemonic": "abbey abbey abbey abbey abbey abbey abbey abbey abbey abbey abbey abbey abbey",
