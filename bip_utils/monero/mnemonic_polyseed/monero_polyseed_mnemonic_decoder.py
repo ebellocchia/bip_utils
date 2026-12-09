@@ -127,4 +127,10 @@ class MoneroPolyseedMnemonicDecoder(MnemonicDecoderBase):
             raise MnemonicChecksumError("Invalid Polyseed checksum")
 
         # Extract data
-        return MoneroPolyseedMnemonicUtils.PolyToData(coeffs)
+        data = MoneroPolyseedMnemonicUtils.PolyToData(coeffs)
+
+        # Check features (reserved ones are not supported)
+        if data.features & MoneroPolyseedMnemonicConst.RESERVED_FEATURES_MASK:
+            raise ValueError("Unsupported Polyseed features")
+
+        return data

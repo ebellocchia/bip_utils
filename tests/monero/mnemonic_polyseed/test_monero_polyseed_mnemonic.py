@@ -224,6 +224,11 @@ TEST_VECT_MNEMONIC_INVALID = [
         "coin": MoneroPolyseedCoins.AEON,
         "exception": MnemonicChecksumError,
     },
+    # Reserved feature bit set (same secret and birthday of the first test vector, valid checksum)
+    {
+        "mnemonic": "gorilla goose such way card fatigue village adapt vanish palm very use mosquito advice derive umbrella",
+        "exception": ValueError,
+    },
 ]
 
 

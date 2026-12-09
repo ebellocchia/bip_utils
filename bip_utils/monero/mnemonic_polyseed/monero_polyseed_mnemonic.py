@@ -91,6 +91,8 @@ class MoneroPolyseedMnemonicConst:
     USER_FEATURES: int = 3
     USER_FEATURES_MASK: int = 7
     ENCRYPTED_MASK: int = 16
+    # Feature bit reserved for a future key derivation function, it shall be zero
+    RESERVED_FEATURES_MASK: int = 8
 
     # Share bits per word (from secret)
     SHARE_BITS: int = 10
