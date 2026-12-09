@@ -138,6 +138,12 @@ TEST_VECT_PATH = [
         "is_absolute": False,
         "to_str": "0'/1'/2",
     },
+    {
+        "path": "m/2147483647'",
+        "parsed": [Bip32KeyIndex.HardenIndex(2147483647)],
+        "is_absolute": True,
+        "to_str": "m/2147483647'",
+    },
 ]
 
 # Tests for path add element
@@ -174,6 +180,10 @@ TEST_VECT_PATH_INVALID = [
     "0/a/1",
     "0/1/4294967296",
     "0/1/-1",
+    # Hardened elements whose index is already hardened
+    "m/2147483648'",
+    "m/0/4294967295h",
+    "m/44'/2147483648p/0'",
     # Numeric characters that are not decimal digits
     "m/\u00b2",
     "m/0/\u00bd'",
