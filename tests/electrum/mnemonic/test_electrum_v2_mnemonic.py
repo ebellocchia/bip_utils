@@ -22,6 +22,7 @@
 import binascii
 import math
 import re
+import unicodedata
 import unittest
 
 from bip_utils import (
@@ -119,6 +120,31 @@ TEST_VECT = [
     },
 ]
 
+# Non-English mnemonics, from Electrum tests (tests/test_mnemonic.py)
+TEST_VECT_ELECTRUM_NORMALIZATION = [
+    {
+        "mnemonic": "眼 悲 叛 改 节 跃 衡 响 疆 股 遂 冬",
+        "mnemonic_type": ElectrumV2MnemonicTypes.SEGWIT,
+        "lang": ElectrumV2Languages.CHINESE_SIMPLIFIED,
+        "entropy": 3083737086352778425940060465574397809099,
+        "seed": b"0b9077db7b5a50dbb6f61821e2d35e255068a5847e221138048a20e12d80b673ce306b6fe7ac174ebc6751e11b7037be6ee9f17db8040bb44f8466d519ce2abf",
+    },
+    {
+        "mnemonic": "almíbar tibio superar vencer hacha peatón príncipe matar consejo polen vehículo odisea",
+        "mnemonic_type": ElectrumV2MnemonicTypes.STANDARD,
+        "lang": ElectrumV2Languages.SPANISH,
+        "entropy": 3423992296655289706780599506247192518735,
+        "seed": b"18bffd573a960cc775bbd80ed60b7dc00bc8796a186edebe7fc7cf1f316da0fe937852a969c5c79ded8255cdf54409537a16339fbe33fb9161af793ea47faa7a",
+    },
+    {
+        "mnemonic": "equipo fiar auge langosta hacha calor trance cubrir carro pulmón oro áspero",
+        "mnemonic_type": ElectrumV2MnemonicTypes.SEGWIT,
+        "lang": ElectrumV2Languages.SPANISH,
+        "entropy": 448346710104003081119421156750490206837,
+        "seed": b"001ebce6bfde5851f28a0d44aae5ae0c762b600daf3b33fc8fc630aee0d207646b6f98b18e17dfe3be0a5efe2753c7cdad95860adbbb62cecad4dedb88e02a64",
+    },
+]
+
 # Tests for invalid mnemonics
 TEST_VECT_MNEMONIC_INVALID = [
     # Wrong length
@@ -209,6 +235,20 @@ class ElectrumV2MnemonicTests(unittest.TestCase):
                 self.assertEqual(test["address"], ElectrumV2Standard.FromSeed(seed).GetAddress(0, 0))
             elif test["mnemonic_type"] == ElectrumV2MnemonicTypes.SEGWIT:
                 self.assertEqual(test["address"], ElectrumV2Segwit.FromSeed(seed).GetAddress(0, 0))
+
+    # Test non-English mnemonics (vectors from Electrum tests, accents and CJK whitespaces are removed by Electrum)
+    def test_vector_electrum_normalization(self):
+        for test in TEST_VECT_ELECTRUM_NORMALIZATION:
+            self.assertTrue(ElectrumV2MnemonicValidator(test["mnemonic_type"], test["lang"]).IsValid(test["mnemonic"]))
+
+            entropy = ElectrumV2MnemonicDecoder(test["mnemonic_type"], test["lang"]).Decode(test["mnemonic"])
+            self.assertEqual(test["entropy"], int.from_bytes(entropy, "big"))
+
+            mnemonic = ElectrumV2MnemonicGenerator(test["mnemonic_type"], test["lang"]).FromEntropy(entropy)
+            self.assertEqual(unicodedata.normalize("NFKD", test["mnemonic"]), mnemonic.ToStr())
+
+            seed = ElectrumV2SeedGenerator(test["mnemonic"], test["lang"]).Generate()
+            self.assertEqual(test["seed"], binascii.hexlify(seed))
 
     # Test entropy generator and construction from valid entropy bit lengths
     def test_entropy_valid_bitlen(self):
