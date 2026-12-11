@@ -23,7 +23,6 @@
 # Imports
 from typing import Optional
 
-from bip_utils.bip.bip39 import Bip39MnemonicValidator
 from bip_utils.electrum.mnemonic_v1 import ElectrumV1MnemonicValidator
 from bip_utils.electrum.mnemonic_v2.electrum_v2_mnemonic import ElectrumV2MnemonicConst, ElectrumV2MnemonicTypes
 from bip_utils.utils.crypto import HmacSha512
@@ -54,24 +53,13 @@ class ElectrumV2MnemonicUtils:
         Returns:
             bool: True if valid, false otherwise
         """
-        if ElectrumV2MnemonicUtils.__IsBip39OrV1Mnemonic(mnemonic):
+        # Like Electrum, a mnemonic that is also a valid v1 mnemonic is considered a v1 one.
+        # Valid BIP39 mnemonics are instead accepted, since Electrum only avoids generating them (and only since 2020).
+        if ElectrumV1MnemonicValidator().IsValid(mnemonic):
             return False
         return (ElectrumV2MnemonicUtils.__IsType(mnemonic, mnemonic_type)
                 if mnemonic_type is not None
                 else ElectrumV2MnemonicUtils.__IsAnyType(mnemonic))
-
-    @staticmethod
-    def __IsBip39OrV1Mnemonic(mnemonic: Mnemonic) -> bool:
-        """
-        Get if the specified mnemonic is a valid BIP39 or v1 Electrum mnemonic.
-
-        Args:
-            mnemonic (Mnemonic): Mnemonic
-
-        Returns:
-            bool: True if valid, false otherwise
-        """
-        return Bip39MnemonicValidator().IsValid(mnemonic) or ElectrumV1MnemonicValidator().IsValid(mnemonic)
 
     @staticmethod
     def __IsAnyType(mnemonic: Mnemonic) -> bool:
