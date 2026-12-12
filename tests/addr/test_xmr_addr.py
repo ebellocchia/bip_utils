@@ -182,6 +182,11 @@ TEST_VECT_DEC_INTEGRATED_INVALID = [
     "483MrwgmB1yTzuzmJPSiWGQmBYC1Z21yTQXQuDWv4MZm6qBnA4CCMXVgsjoFRmGkATR8yeytc2tFJKgvKz1Bbhj5hyowuhFVyDz19VwS3hUs",
 ]
 
+# Tests for decoding integrated addresses without payment ID (integrated net version and valid checksum)
+TEST_VECT_DEC_INTEGRATED_NO_PAYMENT_ID = [
+    "4Hk2skWFnHVTzuzmJPSiWGQmBYC1Z21yTQXQuDWv4MZm6qBnA4CCMXVgsjoFRmGkATR8yeytc2tFJKgvKz1Bbhj5UfNPmhK",
+]
+
 
 #
 # Tests
@@ -213,6 +218,17 @@ class XmrAddrTests(AddrBaseTests):
                 "payment_id": binascii.unhexlify(b"1111111111111111"),
             },
             TEST_VECT_DEC_INTEGRATED_INVALID
+        )
+
+    # Test invalid decoding of integrated addresses without payment ID
+    def test_invalid_dec_integrated_no_payment_id(self):
+        self._test_invalid_dec(
+            XmrIntegratedAddrDecoder,
+            {
+                "net_ver": CoinsConf.MoneroMainNet.ParamByKey("addr_int_net_ver"),
+                "payment_id": binascii.unhexlify(b"9a69fc3ca2eee2d9"),
+            },
+            TEST_VECT_DEC_INTEGRATED_NO_PAYMENT_ID
         )
 
     # Test invalid keys
