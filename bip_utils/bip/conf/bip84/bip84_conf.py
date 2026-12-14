@@ -111,3 +111,32 @@ class Bip84Conf:
             "hrp": CoinsConf.LitecoinTestNet.ParamByKey("p2wpkh_hrp"),
         },
     )
+
+    # Configuration for Mazacoin main net
+    MazacoinMainNet: BipCoinConf = BipCoinConf(
+        coin_names=CoinsConf.MazacoinMainNet.CoinNames(),
+        coin_idx=Slip44.MAZACOIN,
+        is_testnet=False,
+        def_path=DER_PATH_NON_HARDENED_FULL,
+        key_net_ver=_BIP84_BTC_KEY_NET_VER_MAIN,
+        wif_net_ver=CoinsConf.MazacoinMainNet.ParamByKey("wif_net_ver"),
+        bip32_cls=Bip32Slip10Secp256k1,
+        addr_cls=P2WPKHAddrEncoder,
+        addr_params={
+            "hrp": CoinsConf.MazacoinMainNet.ParamByKey("p2wpkh_hrp"),
+        },
+    )
+    # Configuration for Mazacoin test net
+    MazacoinTestNet: BipCoinConf = BipCoinConf(
+        coin_names=CoinsConf.MazacoinTestNet.CoinNames(),
+        coin_idx=Slip44.TESTNET,
+        is_testnet=True,
+        def_path=DER_PATH_NON_HARDENED_FULL,
+        key_net_ver=_BIP84_BTC_KEY_NET_VER_TEST,
+        wif_net_ver=CoinsConf.MazacoinTestNet.ParamByKey("wif_net_ver"),
+        bip32_cls=Bip32Slip10Secp256k1,
+        addr_cls=P2WPKHAddrEncoder,
+        addr_params={
+            "hrp": CoinsConf.MazacoinTestNet.ParamByKey("p2wpkh_hrp"),
+        },
+    )
