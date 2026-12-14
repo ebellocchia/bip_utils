@@ -79,6 +79,7 @@ class Bip44Coins(BipCoins):
     KAVA = auto()
     KUSAMA_ED25519_SLIP = auto()
     LITECOIN = auto()
+    MAZACOIN = auto()
     MAVRYK = auto()
     METIS = auto()
     MONERO_ED25519_SLIP = auto()
@@ -131,4 +132,5 @@ class Bip44Coins(BipCoins):
     ERGO_TESTNET = auto()
     KASPA_TESTNET = auto()
     LITECOIN_TESTNET = auto()
+    MAZACOIN_TESTNET = auto()
     ZCASH_TESTNET = auto()

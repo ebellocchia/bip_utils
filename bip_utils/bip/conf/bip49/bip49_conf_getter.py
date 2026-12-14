@@ -52,6 +52,8 @@ class Bip49ConfGetterConst:
         Bip49Coins.ECASH_TESTNET: Bip49Conf.EcashTestNet,
         Bip49Coins.LITECOIN: Bip49Conf.LitecoinMainNet,
         Bip49Coins.LITECOIN_TESTNET: Bip49Conf.LitecoinTestNet,
+        Bip49Coins.MAZACOIN: Bip49Conf.MazacoinMainNet,
+        Bip49Coins.MAZACOIN_TESTNET: Bip49Conf.MazacoinTestNet,
         Bip49Coins.ZCASH: Bip49Conf.ZcashMainNet,
         Bip49Coins.ZCASH_TESTNET: Bip49Conf.ZcashTestNet,
     })

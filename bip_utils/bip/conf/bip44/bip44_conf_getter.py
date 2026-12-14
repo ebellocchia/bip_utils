@@ -93,6 +93,8 @@ class Bip44ConfGetterConst:
         Bip44Coins.KUSAMA_ED25519_SLIP: Bip44Conf.KusamaEd25519Slip,
         Bip44Coins.LITECOIN: Bip44Conf.LitecoinMainNet,
         Bip44Coins.LITECOIN_TESTNET: Bip44Conf.LitecoinTestNet,
+        Bip44Coins.MAZACOIN: Bip44Conf.MazacoinMainNet,
+        Bip44Coins.MAZACOIN_TESTNET: Bip44Conf.MazacoinTestNet,
         Bip44Coins.MAVRYK: Bip44Conf.Mavryk,
         Bip44Coins.METIS: Bip44Conf.Metis,
         Bip44Coins.MONERO_ED25519_SLIP: Bip44Conf.MoneroEd25519Slip,

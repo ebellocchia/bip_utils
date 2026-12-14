@@ -39,6 +39,7 @@ class Bip49Coins(BipCoins):
     DOGECOIN = auto()
     ECASH = auto()
     LITECOIN = auto()
+    MAZACOIN = auto()
     ZCASH = auto()
     # Test nets
     BITCOIN_CASH_TESTNET = auto()
@@ -50,4 +51,5 @@ class Bip49Coins(BipCoins):
     DOGECOIN_TESTNET = auto()
     ECASH_TESTNET = auto()
     LITECOIN_TESTNET = auto()
+    MAZACOIN_TESTNET = auto()
     ZCASH_TESTNET = auto()
