@@ -1436,6 +1436,21 @@ class Bip44Conf:
         },
     )
 
+    # Configuration for Triangles (wallet path 2223, pending SLIP-0044 PR #2132).
+    Triangles: BipCoinConf = BipCoinConf(
+        coin_names=CoinsConf.Triangles.CoinNames(),
+        coin_idx=2223,
+        is_testnet=False,
+        def_path=DER_PATH_NON_HARDENED_FULL,
+        key_net_ver=_BIP44_BTC_KEY_NET_VER_MAIN,
+        wif_net_ver=CoinsConf.Triangles.ParamByKey("wif_net_ver"),
+        bip32_cls=Bip32Slip10Secp256k1,
+        addr_cls=P2PKHAddrEncoder,
+        addr_params={
+            "net_ver": CoinsConf.Triangles.ParamByKey("p2pkh_net_ver"),
+        },
+    )
+
     # Configuration for Tron
     Tron: BipCoinConf = BipCoinConf(
         coin_names=CoinsConf.Tron.CoinNames(),

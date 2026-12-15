@@ -901,6 +901,15 @@ class CoinsConf:
         },
     )
 
+    # Configuration for Triangles
+    Triangles: CoinConf = CoinConf(
+        coin_name=CoinNames("Triangles", "TRI"),
+        params={
+            "p2pkh_net_ver": b"\x41",
+            "wif_net_ver": b"\xc1",
+        },
+    )
+
     # Configuration for Tron
     Tron: CoinConf = CoinConf(
         coin_name=CoinNames("Tron", "TRX"),

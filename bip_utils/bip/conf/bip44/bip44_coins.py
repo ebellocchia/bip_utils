@@ -132,3 +132,5 @@ class Bip44Coins(BipCoins):
     KASPA_TESTNET = auto()
     LITECOIN_TESTNET = auto()
     ZCASH_TESTNET = auto()
+    # Append new main nets to preserve existing enum values.
+    TRIANGLES = auto()

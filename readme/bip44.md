@@ -96,6 +96,7 @@ Supported coins enumerative for BIP-0044:
 |Theta Network|`Bip44Coins.THETA`|-|
 |THORChain|`Bip44Coins.THORCHAIN`|-|
 |Ton|`Bip44Coins.TON`|-|
+|Triangles (candidate)|`Bip44Coins.TRIANGLES`|-|
 |Tron|`Bip44Coins.TRON`|-|
 |VeChain|`Bip44Coins.VECHAIN`|-|
 |Verge|`Bip44Coins.VERGE`|-|

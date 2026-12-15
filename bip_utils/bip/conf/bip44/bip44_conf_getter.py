@@ -128,6 +128,7 @@ class Bip44ConfGetterConst:
         Bip44Coins.THETA: Bip44Conf.Theta,
         Bip44Coins.THORCHAIN: Bip44Conf.Thorchain,
         Bip44Coins.TON: Bip44Conf.Ton,
+        Bip44Coins.TRIANGLES: Bip44Conf.Triangles,
         Bip44Coins.TRON: Bip44Conf.Tron,
         Bip44Coins.VECHAIN: Bip44Conf.VeChain,
         Bip44Coins.VERGE: Bip44Conf.Verge,
