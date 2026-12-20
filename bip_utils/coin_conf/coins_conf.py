@@ -273,6 +273,16 @@ class CoinsConf:
         },
     )
 
+    # Configuration for BitVault main net
+    BitVaultMainNet: CoinConf = CoinConf(
+        coin_name=CoinNames("BitVault", "BVT"),
+        params={
+            "p2pkh_net_ver": b"\x32",
+            "p2sh_net_ver": b"\x6e",
+            "wif_net_ver": b"\xb0",
+        },
+    )
+
     # Configuration for Cardano main net
     CardanoMainNet: CoinConf = CoinConf(
         coin_name=CoinNames("Cardano", "ADA"),
