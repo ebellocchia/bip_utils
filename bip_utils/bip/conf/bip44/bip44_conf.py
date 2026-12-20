@@ -403,6 +403,21 @@ class Bip44Conf:
         },
     )
 
+    # Configuration for BitVault main net
+    BitVaultMainNet: BipCoinConf = BipCoinConf(
+        coin_names=CoinsConf.BitVaultMainNet.CoinNames(),
+        coin_idx=Slip44.BITVAULT,
+        is_testnet=False,
+        def_path=DER_PATH_NON_HARDENED_FULL,
+        key_net_ver=_BIP44_BTC_KEY_NET_VER_MAIN,
+        wif_net_ver=CoinsConf.BitVaultMainNet.ParamByKey("wif_net_ver"),
+        bip32_cls=Bip32Slip10Secp256k1,
+        addr_cls=P2PKHAddrEncoder,
+        addr_params={
+            "net_ver": CoinsConf.BitVaultMainNet.ParamByKey("p2pkh_net_ver"),
+        },
+    )
+
     # Configuration for Cardano Byron (Icarus)
     CardanoByronIcarus: BipCoinConf = BipCoinConf(
         coin_names=CoinsConf.CardanoMainNet.CoinNames(),

@@ -46,6 +46,7 @@ class Bip44Coins(BipCoins):
     BITCOIN_CASH = auto()
     BITCOIN_CASH_SLP = auto()
     BITCOIN_SV = auto()
+    BITVAULT = auto()
     CARDANO_BYRON_ICARUS = auto()
     CARDANO_BYRON_LEDGER = auto()
     CELESTIA = auto()
