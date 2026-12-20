@@ -82,6 +82,7 @@ class Slip44:
     TEZOS: int = 1729
     MAVRYK: int = 1969
     CARDANO: int = 1815
+    BITVAULT: int = 2702
     AVALANCHE: int = 9000
     CELO: int = 52752
     KASPA: int = 111111
