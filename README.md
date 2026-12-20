@@ -128,7 +128,7 @@ Supported BIP coins:
 - Theta Network
 - THORChain
 - Ton
-- Triangles (candidate; SLIP-0044 registration pending)
+- Triangles
 - Tron
 - VeChain
 - Verge
