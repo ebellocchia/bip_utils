@@ -31,6 +31,7 @@ from typing import Any, Union
 
 from typing_extensions import override
 
+from bip_utils.addr.addr_dec_utils import AddrDecUtils
 from bip_utils.addr.addr_key_validator import AddrKeyValidator
 from bip_utils.addr.iaddr_decoder import IAddrDecoder
 from bip_utils.addr.iaddr_encoder import IAddrEncoder
@@ -74,7 +75,6 @@ class P2WPKHAddrDecoder(IAddrDecoder):
         hrp = kwargs["hrp"]
 
         try:
-            # SegwitBech32Decoder also validates the length
             wit_ver_got, addr_dec_bytes = SegwitBech32Decoder.Decode(hrp, addr)
         except Bech32ChecksumError as ex:
             raise ValueError("Invalid bech32 checksum") from ex
@@ -83,6 +83,8 @@ class P2WPKHAddrDecoder(IAddrDecoder):
         if wit_ver_got != P2WPKHAddrConst.WITNESS_VER:
             raise ValueError(f"Invalid witness version (expected {P2WPKHAddrConst.WITNESS_VER}, "
                              f"got {wit_ver_got})")
+        # Validate length (SegwitBech32Decoder accepts both 20 and 32 bytes for version 0)
+        AddrDecUtils.ValidateLength(addr_dec_bytes, Hash160.DigestSize())
         return addr_dec_bytes
 
 
