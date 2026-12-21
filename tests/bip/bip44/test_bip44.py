@@ -19,7 +19,7 @@
 # THE SOFTWARE.
 
 # Imports
-from bip_utils import Bip44, Bip44Coins, Bip44Conf, Bip49Coins, Bip84Coins, Bip86Coins, Cip1852Coins
+from bip_utils import Bip44, Bip44Changes, Bip44Coins, Bip44Conf, Bip49Coins, Bip84Coins, Bip86Coins, Cip1852Coins, CoinsConf, P2SHAddrEncoder
 from tests.bip.bip32.test_bip32_base import TEST_SEED
 from tests.bip.bip44_base.test_bip44_base import Bip44BaseTests
 
@@ -627,6 +627,30 @@ TEST_VECT = [
             "XdD2biTJ3saZtcR6ravwJ9bvmkvmDq49Xg",
             "XkBrNhE8srfb8BbeTRSU4dxWsjjedra4Xn",
             "Xe8n8PZNgngjbMCFEA9unH26TmEWPPjm6a",
+        ],
+    },
+    # Digibyte
+    {
+        "coin": Bip44Coins.DIGIBYTE,
+        "names": ("Digibyte", "DGB"),
+        "is_testnet": False,
+        "seed": b"5eb00bbddcf069084889a8ab9155568165f5c453ccb85e70811aaed6f6da5fc19a5ac40b389cd370d086206dec8aa6c43daea6690f20ad3d8d48b2d2ce9e38e4",
+        "ex_master": "xprv9s21ZrQH143K3GJpoapnV8SFfukcVBSfeCficPSGfubmSFDxo1kuHnLisriDvSnRRuL2Qrg5ggqHKNVpxR86QEC8w35uxmGoggxtQTPvfUu",
+        "wif_master": "Kx2nc8CerNfcsutaet3rPwVtxQvXuQTYxw1mSsfFHsWExJ9xVpLf",
+        "account": {
+            "ex_pub": "xpub6Cj2cdNXaWhn9mwjaxofCJujxrALww7kw6WcyCsGnU9twBEsGcaMqR6gCtQ9b3k6awqL2egNaat2btUCVoETYzcmngU9outdn6RA2KxmNEn",
+            "ex_priv": "xprv9yjgD7qdk99UwHsGUwGeqAy1QpKrYUPuZsb2ApTfE8cv4Nuij5G7HcnCMaxPU1m4bADnR4kqHnJsvW9LHvUcoLcmKLYLzjd3FGJr1CxdxWy",
+        },
+        "chain_ext": {
+            "ex_pub": "xpub6EWJCAeRb1Q92TjuH3e8xrQkxLoijhErPpu4BfoCYoHMKx5dXn94P2rpUtYxQBNi8RTPUk2Y9u1sRJNCfGQz7y2QeiHjVNNxvCXPR2QeQzY",
+            "ex_priv": "xprvA1Wwnf7XkdqqoyfSB278biU2QJyELEX12byTPHPazTkNT9kUzEpoqEYLdc4vCo6fQNkiHNJoqCB9peVypqDpPUWKHHT9bcZfJsRZWFLJXaL",
+        },
+        "addresses": [
+            "DG1KhhBKpsyWXTakHNezaDQ34focsXjN1i",
+            "DMXxrXVmBNqgSZot4bcUa9AjJvTrx2Nvdu",
+            "DFsBvwLTaPJpXH63SLsgWL4k2WtLzf3GDa",
+            "D9rKCShPpFmqUdKA4anmvn11v2f8Fx159G",
+            "D6CCdoyw8Mq4hUdsJQx7sXssnfVcMUcdTY",
         ],
     },
     # Dogecoin
@@ -3202,6 +3226,30 @@ class Bip44Tests(Bip44BaseTests):
     # Test for IsLevel method
     def test_is_level(self):
         self._test_is_level(Bip44, Bip44Coins.BITCOIN, TEST_SEED)
+
+    # Test Digibyte P2SH and WIF versions.
+    # Digibyte main net uses SCRIPT_ADDRESS = 63 and SECRET_KEY = 128
+    # (DigiByte-Core/digibyte, src/kernel/chainparams.cpp), so a P2SH address starts with "S"
+    # and a compressed WIF with "K" or "L".
+    def test_digibyte_p2sh_and_wif_versions(self):
+        bip44_ctx = Bip44.FromSeed(
+            bytes.fromhex(
+                "5eb00bbddcf069084889a8ab9155568165f5c453ccb85e70811aaed6f6da5fc1"
+                "9a5ac40b389cd370d086206dec8aa6c43daea6690f20ad3d8d48b2d2ce9e38e4"
+            ),
+            Bip44Coins.DIGIBYTE,
+        )
+        addr_ctx = bip44_ctx.Purpose().Coin().Account(0).Change(Bip44Changes.CHAIN_EXT).AddressIndex(0)
+
+        self.assertEqual("DG1KhhBKpsyWXTakHNezaDQ34focsXjN1i", addr_ctx.PublicKey().ToAddress())
+        self.assertEqual(
+            "SN9CY5MsrHedhzLqWekftPstDkKzS5xNYZ",
+            P2SHAddrEncoder.EncodeKey(
+                addr_ctx.PublicKey().RawCompressed().ToBytes(),
+                net_ver=CoinsConf.DigibyteMainNet.ParamByKey("p2sh_net_ver"),
+            ),
+        )
+        self.assertEqual("L1CAcXSxB48WoRs91gjSaj8eerBj3ruTyun7MvqBpnrc62cXAJqq", addr_ctx.PrivateKey().ToWif())
 
     # Test different key formats
     def test_key_formats(self):
