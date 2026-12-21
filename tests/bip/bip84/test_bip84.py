@@ -76,6 +76,30 @@ TEST_VECT = [
             "ltc1q8mtg60wwrnh5wjver003uewy4drfm9sses95z2",
         ],
     },
+    # Mazacoin
+    {
+        "coin": Bip84Coins.MAZACOIN,
+        "names": ("Mazacoin", "MAZA"),
+        "is_testnet": False,
+        "seed": b"5eb00bbddcf069084889a8ab9155568165f5c453ccb85e70811aaed6f6da5fc19a5ac40b389cd370d086206dec8aa6c43daea6690f20ad3d8d48b2d2ce9e38e4",
+        "ex_master": "zprvAWgYBBk7JR8Gjrh4UJQ2uJdG1r3WNRRfURiABBE3RvMXYSrRJL62XuezvGdPvG6GFBZduosCc1YP5wixPox7zhZLfiUm8aunE96BBa4Kei5",
+        "wif_master": "a9hKVco1f8cpRbAKk9wapeaer8DA3aVLbLpHAUvLRorZz5FWzQAJ",
+        "account": {
+            "ex_pub": "zpub6rZtyo2JJ9qei9BE9TuWaddFkY7fRBuaSLRe19WvtZthmJb7dVpofqfxY23QHP3aSXjtKXwQZb1edA6BrHyZUC1CbHcyXxnMjbuv5t4CX9o",
+            "ex_priv": "zprvAdaYaHVQTnHMVf6m3SNWDVgXCWHB1jBj57W3Cm7KLEMitWFy5xWZ83MUgiJ9K4UJoGctDFJoorbwH7bBjXdKUzmZYiNvW4FkqiUmDdd92P1",
+        },
+        "chain_ext": {
+            "ex_pub": "zpub6sjEZQdNZXLk2CJx2u7tdHu32DgSX8rq9AeyKGbTqR8Yyr81EmTbKXr28cGzFD3itdqTjqWR9djqYC92s8hutkxoScxspi2CDxmcYAoc8rt",
+            "ex_priv": "zprvAejt9u6Uj9nSoiEUvsatG9xJUBqx7g8ymwjNWtBrH5ba73nrhE9LmjXYHJwNzd8X6DiFTfb96b3rAMitHyGsxFamxdwqaWWkdZsPjiMtnhf",
+        },
+        "addresses": [
+            "maza1qwdjj0736p6z9j5tct3ydwxgyjy3e7085de6aae",
+            "maza1q88m3t7pf5839skwxx2hms9xpdx5kg34q8qxa9c",
+            "maza1q4rxq35ay0pzfek3mww8fvpuxxettxa66xvqe2n",
+            "maza1quknqae7ktgqyatn97xcy9kk20tkk84vsrm7v9v",
+            "maza1qkp05kum9uugmg8rfes0afed0rfyz2k05gmr9pr",
+        ],
+    },
 
     # Bitcoin regtest
     {
@@ -149,6 +173,30 @@ TEST_VECT = [
             "tltc1q677973lw0w796gttpy52f296jqaaksz0duklcr",
         ],
     },
+    # Mazacoin test net
+    {
+        "coin": Bip84Coins.MAZACOIN_TESTNET,
+        "names": ("Mazacoin TestNet", "MAZA"),
+        "is_testnet": True,
+        "seed": b"5eb00bbddcf069084889a8ab9155568165f5c453ccb85e70811aaed6f6da5fc19a5ac40b389cd370d086206dec8aa6c43daea6690f20ad3d8d48b2d2ce9e38e4",
+        "ex_master": "vprv9DMUxX4ShgxMLfvb8sFY4xFFKyTibwTfoydH3beVutr1L3bWHhRn3f2SqSo3vdUacd6QuuUxmN8BYoGhX2J4okpwCMh4nwdq9EqbdGgioRF",
+        "wif_master": "cNPn53CWHSMt3MMr3HrymFzxaeDwZrZF2yAEZJ7knzAFD3GTTi2x",
+        "account": {
+            "ex_pub": "vpub5Y6cjg78GGuNLsaPhmYsiw4gYX3HoQiRBiSwDaBXKUafCt9bNwWQiitDk5VZ5BVxYnQdwoTyXSs2JHRPAgjAvtbBrf8ZhDYe2jWAqvZVnsc",
+            "ex_priv": "vprv9K7GLAaERuM58PVvbk1sMo7wzVCoPwzZpVXLRBmum93gL5pSqQCAAvZjtmz93nnnYMr9i2FwG2fqrwYLRgJmDDwFjGiamGsbRMJ5Y6siJ8H",
+        },
+        "chain_ext": {
+            "ex_pub": "vpub5baxyhXRwCQ1N4KuQfdVSfnYahk6HDRCqDhQJjgSbxo8SzP5ghgHugxZuQ9TpfGC2oTBYdVi8thxMGhqjcVbNPMBNRKMX9x1PZW4LXNyq7q",
+            "ex_priv": "vprv9NbcaBzY6pqi9aFSJe6V5Xqp2fubskhMTzmoWMGq3dG9aC3w9AN3Mte646s59AnZaiAgg2rAgxPYusyEMm2YADoaa5nRaGoExuVVZGc7HCC",
+        },
+        "addresses": [
+            "tmaza1q6rz28mcfaxtmd6v789l9rrlrusdprr9pu9eysz",
+            "tmaza1qd7spv5q28348xl4myc8zmh983w5jx32cw2wmrr",
+            "tmaza1qxdyjf6h5d6qxap4n2dap97q4j5ps6ua8vz887k",
+            "tmaza1qynpgs6wap6h9uvy7j0xlesew2w82qn03mlrusx",
+            "tmaza1q677973lw0w796gttpy52f296jqaaksz0gfvfwh",
+        ],
+    },
 ]
 
 # Tests for default path derivation
@@ -164,6 +212,12 @@ TEST_VECT_DEFAULT_PATH = [
         "coin": Bip84Coins.LITECOIN,
         "seed": b"5eb00bbddcf069084889a8ab9155568165f5c453ccb85e70811aaed6f6da5fc19a5ac40b389cd370d086206dec8aa6c43daea6690f20ad3d8d48b2d2ce9e38e4",
         "default_address": "ltc1qjmxnz78nmc8nq77wuxh25n2es7rzm5c2rkk4wh",
+    },
+    # Mazacoin
+    {
+        "coin": Bip84Coins.MAZACOIN,
+        "seed": b"5eb00bbddcf069084889a8ab9155568165f5c453ccb85e70811aaed6f6da5fc19a5ac40b389cd370d086206dec8aa6c43daea6690f20ad3d8d48b2d2ce9e38e4",
+        "default_address": "maza1qwdjj0736p6z9j5tct3ydwxgyjy3e7085de6aae",
     },
 
     # Bitcoin regtest
@@ -183,6 +237,12 @@ TEST_VECT_DEFAULT_PATH = [
         "coin": Bip84Coins.LITECOIN_TESTNET,
         "seed": b"5eb00bbddcf069084889a8ab9155568165f5c453ccb85e70811aaed6f6da5fc19a5ac40b389cd370d086206dec8aa6c43daea6690f20ad3d8d48b2d2ce9e38e4",
         "default_address": "tltc1q6rz28mcfaxtmd6v789l9rrlrusdprr9pesrjxk",
+    },
+    # Mazacoin test net
+    {
+        "coin": Bip84Coins.MAZACOIN_TESTNET,
+        "seed": b"5eb00bbddcf069084889a8ab9155568165f5c453ccb85e70811aaed6f6da5fc19a5ac40b389cd370d086206dec8aa6c43daea6690f20ad3d8d48b2d2ce9e38e4",
+        "default_address": "tmaza1q6rz28mcfaxtmd6v789l9rrlrusdprr9pu9eysz",
     },
 ]
 

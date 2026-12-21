@@ -336,35 +336,6 @@ class Bip49Conf:
         },
     )
 
-    # Configuration for Zcash main net
-    ZcashMainNet: BipCoinConf = BipCoinConf(
-        coin_names=CoinsConf.ZcashMainNet.CoinNames(),
-        coin_idx=Slip44.ZCASH,
-        is_testnet=False,
-        def_path=DER_PATH_NON_HARDENED_FULL,
-        key_net_ver=_BIP49_BTC_KEY_NET_VER_MAIN,
-        wif_net_ver=CoinsConf.ZcashMainNet.ParamByKey("wif_net_ver"),
-        bip32_cls=Bip32Slip10Secp256k1,
-        addr_cls=P2SHAddrEncoder,
-        addr_params={
-            "net_ver": CoinsConf.ZcashMainNet.ParamByKey("p2sh_net_ver"),
-        },
-    )
-    # Configuration for Zcash test net
-    ZcashTestNet: BipCoinConf = BipCoinConf(
-        coin_names=CoinsConf.ZcashTestNet.CoinNames(),
-        coin_idx=Slip44.TESTNET,
-        is_testnet=True,
-        def_path=DER_PATH_NON_HARDENED_FULL,
-        key_net_ver=_BIP49_BTC_KEY_NET_VER_TEST,
-        wif_net_ver=CoinsConf.ZcashTestNet.ParamByKey("wif_net_ver"),
-        bip32_cls=Bip32Slip10Secp256k1,
-        addr_cls=P2SHAddrEncoder,
-        addr_params={
-            "net_ver": CoinsConf.ZcashTestNet.ParamByKey("p2sh_net_ver"),
-        },
-    )
-
     # Configuration for Mazacoin main net
     MazacoinMainNet: BipCoinConf = BipCoinConf(
         coin_names=CoinsConf.MazacoinMainNet.CoinNames(),
@@ -391,5 +362,34 @@ class Bip49Conf:
         addr_cls=P2SHAddrEncoder,
         addr_params={
             "net_ver": CoinsConf.MazacoinTestNet.ParamByKey("p2sh_net_ver"),
+        },
+    )
+
+    # Configuration for Zcash main net
+    ZcashMainNet: BipCoinConf = BipCoinConf(
+        coin_names=CoinsConf.ZcashMainNet.CoinNames(),
+        coin_idx=Slip44.ZCASH,
+        is_testnet=False,
+        def_path=DER_PATH_NON_HARDENED_FULL,
+        key_net_ver=_BIP49_BTC_KEY_NET_VER_MAIN,
+        wif_net_ver=CoinsConf.ZcashMainNet.ParamByKey("wif_net_ver"),
+        bip32_cls=Bip32Slip10Secp256k1,
+        addr_cls=P2SHAddrEncoder,
+        addr_params={
+            "net_ver": CoinsConf.ZcashMainNet.ParamByKey("p2sh_net_ver"),
+        },
+    )
+    # Configuration for Zcash test net
+    ZcashTestNet: BipCoinConf = BipCoinConf(
+        coin_names=CoinsConf.ZcashTestNet.CoinNames(),
+        coin_idx=Slip44.TESTNET,
+        is_testnet=True,
+        def_path=DER_PATH_NON_HARDENED_FULL,
+        key_net_ver=_BIP49_BTC_KEY_NET_VER_TEST,
+        wif_net_ver=CoinsConf.ZcashTestNet.ParamByKey("wif_net_ver"),
+        bip32_cls=Bip32Slip10Secp256k1,
+        addr_cls=P2SHAddrEncoder,
+        addr_params={
+            "net_ver": CoinsConf.ZcashTestNet.ParamByKey("p2sh_net_ver"),
         },
     )

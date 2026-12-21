@@ -617,6 +617,12 @@ class CoinsConf:
         },
     )
 
+    # Configuration for Mavryk
+    Mavryk: CoinConf = CoinConf(
+        coin_name=CoinNames("Mavryk", "MVRK"),
+        params={},
+    )
+
     # Configuration for Mazacoin main net
     MazacoinMainNet: CoinConf = CoinConf(
         coin_name=CoinNames("Mazacoin", "MAZA"),
@@ -637,14 +643,8 @@ class CoinsConf:
             "p2sh_net_ver": b"\xbc",
             "p2wpkh_hrp": Slip173.MAZACOIN_TESTNET,
             "p2wpkh_wit_ver": _BTC_P2WPKH_WIT_VER_TN,
-            "wif_net_ver": b"\xef",
+            "wif_net_ver": _BTC_WIF_NET_VER_TN,
         },
-    )
-
-    # Configuration for Mavryk
-    Mavryk: CoinConf = CoinConf(
-        coin_name=CoinNames("Mavryk", "MVRK"),
-        params={},
     )
 
     # Configuration for Metis

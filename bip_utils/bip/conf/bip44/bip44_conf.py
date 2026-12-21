@@ -981,36 +981,6 @@ class Bip44Conf:
         },
     )
 
-    # Configuration for Mazacoin main net
-    MazacoinMainNet: BipCoinConf = BipCoinConf(
-        coin_names=CoinsConf.MazacoinMainNet.CoinNames(),
-        coin_idx=Slip44.MAZACOIN,
-        is_testnet=False,
-        def_path=DER_PATH_NON_HARDENED_FULL,
-        key_net_ver=Bip32KeyNetVersions(b"\x04\x88\xb2\x1e",
-                                        b"\x04\x88\xad\xe4"),   # xpub / xprv
-        wif_net_ver=CoinsConf.MazacoinMainNet.ParamByKey("wif_net_ver"),
-        bip32_cls=Bip32Slip10Secp256k1,
-        addr_cls=P2PKHAddrEncoder,
-        addr_params={
-            "net_ver": CoinsConf.MazacoinMainNet.ParamByKey("p2pkh_net_ver"),
-        },
-    )
-    # Configuration for Mazacoin test net
-    MazacoinTestNet: BipCoinConf = BipCoinConf(
-        coin_names=CoinsConf.MazacoinTestNet.CoinNames(),
-        coin_idx=Slip44.TESTNET,
-        is_testnet=True,
-        def_path=DER_PATH_NON_HARDENED_FULL,
-        key_net_ver=Bip32KeyNetVersions(b"\x04\x35\x87\xcf",
-                                        b"\x04\x35\x83\x94"),   # tpub / tprv
-        wif_net_ver=CoinsConf.MazacoinTestNet.ParamByKey("wif_net_ver"),
-        bip32_cls=Bip32Slip10Secp256k1,
-        addr_cls=P2PKHAddrEncoder,
-        addr_params={
-            "net_ver": CoinsConf.MazacoinTestNet.ParamByKey("p2pkh_net_ver"),
-        },
-    )
     # Configuration for Mavryk
     Mavryk: BipCoinConf = BipCoinConf(
         coin_names=CoinsConf.Mavryk.CoinNames(),
@@ -1022,6 +992,36 @@ class Bip44Conf:
         bip32_cls=Bip32Slip10Ed25519,
         addr_cls=MvrkAddrEncoder,
         addr_params={"prefix": MvrkAddrPrefixes.MV1},
+    )
+
+    # Configuration for Mazacoin main net
+    MazacoinMainNet: BipCoinConf = BipCoinConf(
+        coin_names=CoinsConf.MazacoinMainNet.CoinNames(),
+        coin_idx=Slip44.MAZACOIN,
+        is_testnet=False,
+        def_path=DER_PATH_NON_HARDENED_FULL,
+        key_net_ver=_BIP44_BTC_KEY_NET_VER_MAIN,
+        wif_net_ver=CoinsConf.MazacoinMainNet.ParamByKey("wif_net_ver"),
+        bip32_cls=Bip32Slip10Secp256k1,
+        addr_cls=P2PKHAddrEncoder,
+        addr_params={
+            "net_ver": CoinsConf.MazacoinMainNet.ParamByKey("p2pkh_net_ver"),
+        },
+    )
+
+    # Configuration for Mazacoin test net
+    MazacoinTestNet: BipCoinConf = BipCoinConf(
+        coin_names=CoinsConf.MazacoinTestNet.CoinNames(),
+        coin_idx=Slip44.TESTNET,
+        is_testnet=True,
+        def_path=DER_PATH_NON_HARDENED_FULL,
+        key_net_ver=_BIP44_BTC_KEY_NET_VER_TEST,
+        wif_net_ver=CoinsConf.MazacoinTestNet.ParamByKey("wif_net_ver"),
+        bip32_cls=Bip32Slip10Secp256k1,
+        addr_cls=P2PKHAddrEncoder,
+        addr_params={
+            "net_ver": CoinsConf.MazacoinTestNet.ParamByKey("p2pkh_net_ver"),
+        },
     )
 
     # Configuration for Metis
