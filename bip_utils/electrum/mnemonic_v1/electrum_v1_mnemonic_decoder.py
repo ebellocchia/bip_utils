@@ -24,7 +24,7 @@ Reference: https://github.com/spesmilo/electrum
 """
 
 # Imports
-from typing import Optional, Union
+from typing import List, Optional, Union
 
 from typing_extensions import override
 
@@ -37,6 +37,7 @@ from bip_utils.electrum.mnemonic_v1.electrum_v1_mnemonic_utils import (
     ElectrumV1WordsListFinder,
     ElectrumV1WordsListGetter,
 )
+from bip_utils.utils.misc import BytesUtils
 from bip_utils.utils.mnemonic import Mnemonic, MnemonicDecoderBase, MnemonicUtils
 
 
@@ -77,6 +78,41 @@ class ElectrumV1MnemonicDecoder(MnemonicDecoderBase):
         Raises:
             ValueError: If mnemonic is not valid
         """
+        return b"".join(self.__DecodeChunks(mnemonic))
+
+    def DecodeToHex(self,
+                    mnemonic: Union[str, Mnemonic]) -> str:
+        """
+        Decode a mnemonic phrase to a hex string, like Electrum does for computing the seed.
+        Each chunk of 3 words is formatted with (at least) 8 hex characters, so the result is different from the
+        hex encoding of the decoded bytes if a chunk doesn't fit in 32-bit (i.e. 9 hex characters instead of 10).
+        Electrum never generated these mnemonics, but it accepts them (e.g. if the words were picked by hand).
+
+        Args:
+            mnemonic (str or Mnemonic object): Mnemonic
+
+        Returns:
+            str: Decoded hex string
+
+        Raises:
+            ValueError: If mnemonic is not valid
+        """
+        return "".join(f"{BytesUtils.ToInteger(chunk_bytes):08x}" for chunk_bytes in self.__DecodeChunks(mnemonic))
+
+    def __DecodeChunks(self,
+                       mnemonic: Union[str, Mnemonic]) -> List[bytes]:
+        """
+        Decode a mnemonic phrase to bytes chunks, one for each 3 words.
+
+        Args:
+            mnemonic (str or Mnemonic object): Mnemonic
+
+        Returns:
+            list[bytes]: Decoded bytes chunks
+
+        Raises:
+            ValueError: If mnemonic is not valid
+        """
         mnemonic_obj = ElectrumV1Mnemonic.FromString(mnemonic) if isinstance(mnemonic, str) else mnemonic
 
         # Check mnemonic length
@@ -90,9 +126,9 @@ class ElectrumV1MnemonicDecoder(MnemonicDecoderBase):
         words = mnemonic_obj.ToList()
 
         # Consider 3 words at a time, 3 words represent 4 bytes
-        entropy_bytes = b""
+        chunks_bytes = []
         for i in range(len(words) // 3):
             word1, word2, word3 = words[i * 3:(i * 3) + 3]
-            entropy_bytes += MnemonicUtils.WordsToBytesChunk(word1, word2, word3, words_list, "big")
+            chunks_bytes.append(MnemonicUtils.WordsToBytesChunk(word1, word2, word3, words_list, "big"))
 
-        return entropy_bytes
+        return chunks_bytes

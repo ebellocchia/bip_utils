@@ -26,7 +26,7 @@ from typing import Optional, Union
 from bip_utils.electrum.mnemonic_v1.electrum_v1_mnemonic import ElectrumV1Languages
 from bip_utils.electrum.mnemonic_v1.electrum_v1_mnemonic_decoder import ElectrumV1MnemonicDecoder
 from bip_utils.utils.crypto import Sha256
-from bip_utils.utils.misc import AlgoUtils, BytesUtils
+from bip_utils.utils.misc import AlgoUtils
 from bip_utils.utils.mnemonic import Mnemonic
 
 
@@ -60,9 +60,9 @@ class ElectrumV1SeedGenerator:
         Raises:
             ValueError: If the mnemonic is not valid
         """
-        entropy_bytes = ElectrumV1MnemonicDecoder(lang).Decode(mnemonic)
+        entropy_hex = ElectrumV1MnemonicDecoder(lang).DecodeToHex(mnemonic)
         # Compute the seed only once
-        self.m_seed = self.__GenerateSeed(entropy_bytes)
+        self.m_seed = self.__GenerateSeed(entropy_hex)
 
     def Generate(self) -> bytes:
         """
@@ -77,18 +77,18 @@ class ElectrumV1SeedGenerator:
         return self.m_seed
 
     @staticmethod
-    def __GenerateSeed(entropy_bytes: bytes) -> bytes:
+    def __GenerateSeed(entropy_hex: str) -> bytes:
         """
-        Generate seed from entropy bytes.
+        Generate seed from entropy hex string.
 
         Args:
-            entropy_bytes (bytes): Entropy bytes
+            entropy_hex (str): Entropy hex string
 
         Returns:
             bytes: Generated seed
         """
-        entropy_hex = AlgoUtils.Encode(BytesUtils.ToHexString(entropy_bytes))
-        h = entropy_hex
+        entropy_hex_bytes = AlgoUtils.Encode(entropy_hex)
+        h = entropy_hex_bytes
         for _ in range(ElectrumV1SeedGeneratorConst.HASH_ITR_NUM):
-            h = Sha256.QuickDigest(h + entropy_hex)
+            h = Sha256.QuickDigest(h + entropy_hex_bytes)
         return h
