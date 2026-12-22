@@ -25,7 +25,9 @@ import re
 import unittest
 
 from bip_utils import (
+    Bip39MnemonicValidator,
     BytesUtils,
+    CoinsConf,
     ElectrumV2EntropyBitLen,
     ElectrumV2EntropyGenerator,
     ElectrumV2Languages,
@@ -37,6 +39,7 @@ from bip_utils import (
     ElectrumV2Segwit,
     ElectrumV2Standard,
     ElectrumV2WordsNum,
+    WifEncoder,
 )
 from bip_utils.electrum.mnemonic_v2.electrum_v2_mnemonic import ElectrumV2MnemonicConst
 
@@ -159,6 +162,20 @@ TEST_VECT_MNEMONIC_INVALID = [
     },
 ]
 
+# Mnemonics that are also valid BIP39 mnemonics, accepted by Electrum (it only avoids generating them since 2020)
+TEST_VECT_BIP39_VALID = [
+    # From Electrum tests (tests/test_commands.py, test_getprivatekeyforpath)
+    {
+        "mnemonic_type": ElectrumV2MnemonicTypes.SEGWIT,
+        "mnemonic": "north rent dawn bunker hamster invest wagon market romance pig either squeeze",
+        "seed": b"a0989c96c5613b03e41f5815ade1a555961ec9212cf8d13b5205d7da6fdcf5406f2ebaad13669895c30a02d495747d51cf917b5d60baed0c39fe785ed20ed84a",
+        "change_idx": 0,
+        "addr_idx": 10000,
+        "priv_key_wif_testnet": "cUzm7zPpWgLYeURgff4EsoMjhskCpsviBH4Y3aZcrBX8UJSRPjC2",
+        "lang": ElectrumV2Languages.ENGLISH,
+    },
+]
+
 
 #
 # Tests
@@ -268,6 +285,29 @@ class ElectrumV2MnemonicTests(unittest.TestCase):
             ex_words = re.findall(r"\w+", str(ctx.exception))
             for word in test["mnemonic"].split(" "):
                 self.assertNotIn(word, ex_words)
+
+    # Test mnemonics that are also valid BIP39 mnemonics
+    def test_bip39_valid_mnemonic(self):
+        for test in TEST_VECT_BIP39_VALID:
+            lang = test["lang"]
+            self.assertTrue(Bip39MnemonicValidator().IsValid(test["mnemonic"]))
+
+            # Test mnemonic validator
+            self.assertTrue(ElectrumV2MnemonicValidator(lang=lang).IsValid(test["mnemonic"]))
+            self.assertTrue(ElectrumV2MnemonicValidator(mnemonic_type=test["mnemonic_type"]).IsValid(test["mnemonic"]))
+
+            # Test seed generator and keys
+            seed = ElectrumV2SeedGenerator(test["mnemonic"], lang).Generate()
+            self.assertEqual(test["seed"], binascii.hexlify(seed))
+            priv_key = ElectrumV2Segwit.FromSeed(seed).GetPrivateKey(test["change_idx"], test["addr_idx"])
+            self.assertEqual(test["priv_key_wif_testnet"],
+                             WifEncoder.Encode(priv_key.KeyObject(), CoinsConf.BitcoinTestNet.ParamByKey("wif_net_ver")))
+
+            # Like Electrum, the mnemonic generator shall skip them
+            entropy = ElectrumV2MnemonicDecoder(lang=lang).Decode(test["mnemonic"])
+            mnemonic = ElectrumV2MnemonicGenerator(test["mnemonic_type"], lang).FromEntropy(entropy)
+            self.assertNotEqual(test["mnemonic"], mnemonic.ToStr())
+            self.assertFalse(Bip39MnemonicValidator().IsValid(mnemonic))
 
     # Tests invalid parameters
     def test_invalid_params(self):

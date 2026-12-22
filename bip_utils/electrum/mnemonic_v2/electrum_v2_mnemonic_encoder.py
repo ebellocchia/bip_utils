@@ -26,6 +26,7 @@ Reference: https://github.com/spesmilo/electrum
 # Imports
 from typing_extensions import override
 
+from bip_utils.bip.bip39 import Bip39MnemonicValidator
 from bip_utils.bip.bip39.bip39_mnemonic_utils import Bip39WordsListGetter
 from bip_utils.electrum.mnemonic_v2.electrum_v2_entropy_generator import ElectrumV2EntropyGenerator
 from bip_utils.electrum.mnemonic_v2.electrum_v2_mnemonic import (
@@ -99,7 +100,9 @@ class ElectrumV2MnemonicEncoder(MnemonicEncoderBase):
 
         # Check if the mnemonic is valid
         mnemonic_obj = ElectrumV2Mnemonic.FromList(mnemonic)
-        if not ElectrumV2MnemonicUtils.IsValidMnemonic(mnemonic_obj, self.m_mnemonic_type):
+        # Like Electrum, avoid generating mnemonics that are also valid BIP39 mnemonics
+        if (Bip39MnemonicValidator().IsValid(mnemonic_obj)
+                or not ElectrumV2MnemonicUtils.IsValidMnemonic(mnemonic_obj, self.m_mnemonic_type)):
             raise ValueError("Entropy bytes are not suitable for generating a valid mnemonic")
 
         return mnemonic_obj
