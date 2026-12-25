@@ -18,8 +18,11 @@
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 # THE SOFTWARE.
 
+# ruff: noqa: N999
+"""Tests for P2WPKH address encoding and decoding."""
+
 # Imports
-from bip_utils import CoinsConf, P2WPKHAddr, P2WPKHAddrDecoder, P2WPKHAddrEncoder
+from bip_utils import CoinsConf, P2WPKHAddr, P2WPKHAddrDecoder, P2WPKHAddrEncoder, SegwitBech32Decoder
 from tests.addr.test_addr_base import AddrBaseTests
 from tests.addr.test_addr_const import TEST_SECP256K1_ADDR_INVALID_KEY_TYPES
 from tests.ecc.test_ecc import TEST_VECT_SECP256K1_PUB_KEY_INVALID, Secp256k1PublicKey
@@ -98,6 +101,20 @@ TEST_VECT_DEC_INVALID = [
     # Invalid lengths
     "bc1qxac5tm230dkxhnaahvkvffal74m9m7qvzkhtl",
     "bc1qpgmhz30d29akc670hkaje398hl6hvh0c0qqqppggpy",
+    # P2WSH address (version 0, 32-byte program)
+    "bc1qrp33g0q5c5txsp9arysrx4k6zdkfs4nce4xj0gdcccefvpysxf3qccfmv3",
+]
+
+# P2WSH addresses from BIP173 (valid segwit, but not P2WPKH)
+TEST_VECT_DEC_P2WSH = [
+    {
+        "address": "bc1qrp33g0q5c5txsp9arysrx4k6zdkfs4nce4xj0gdcccefvpysxf3qccfmv3",
+        "hrp": CoinsConf.BitcoinMainNet.ParamByKey("p2wpkh_hrp"),
+    },
+    {
+        "address": "tb1qrp33g0q5c5txsp9arysrx4k6zdkfs4nce4xj0gdcccefvpysxf3q0sl5k7",
+        "hrp": CoinsConf.BitcoinTestNet.ParamByKey("p2wpkh_hrp"),
+    },
 ]
 
 
@@ -105,16 +122,18 @@ TEST_VECT_DEC_INVALID = [
 # Tests
 #
 class P2WPKHTests(AddrBaseTests):
-    # Test encode key
+    """Tests for P2WPKH address classes."""
+
     def test_encode_key(self):
+        """Test encode key."""
         self._test_encode_key(P2WPKHAddrEncoder, Secp256k1PublicKey, TEST_VECT)
 
-    # Test decode address
     def test_decode_addr(self):
+        """Test decode address."""
         self._test_decode_addr(P2WPKHAddrDecoder, TEST_VECT)
 
-    # Test invalid decoding
     def test_invalid_dec(self):
+        """Test invalid decoding."""
         self._test_invalid_dec(
             P2WPKHAddrDecoder,
             {
@@ -123,8 +142,19 @@ class P2WPKHTests(AddrBaseTests):
             TEST_VECT_DEC_INVALID
         )
 
-    # Test invalid keys
+    def test_invalid_dec_p2wsh(self):
+        """Test that P2WSH addresses are rejected."""
+        for test in TEST_VECT_DEC_P2WSH:
+            # Still a valid segwit address
+            wit_ver, wit_prog = SegwitBech32Decoder.Decode(test["hrp"], test["address"])
+            self.assertEqual(0, wit_ver)
+            self.assertEqual(32, len(wit_prog))
+            # But not a P2WPKH one
+            with self.assertRaisesRegex(ValueError, r"Invalid length \(expected 20, got 32\)"):
+                P2WPKHAddrDecoder.DecodeAddr(test["address"], hrp=test["hrp"])
+
     def test_invalid_keys(self):
+        """Test invalid keys."""
         self._test_invalid_keys(
             P2WPKHAddrEncoder,
             {"hrp": ""},
@@ -132,6 +162,6 @@ class P2WPKHTests(AddrBaseTests):
             TEST_VECT_SECP256K1_PUB_KEY_INVALID
         )
 
-    # Test old address class
     def test_old_addr_cls(self):
+        """Test old address class."""
         self.assertTrue(P2WPKHAddr is P2WPKHAddrEncoder)
