@@ -18,7 +18,7 @@
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 # THE SOFTWARE.
 
-# pylint: disable=invalid-name
+# ruff: noqa: N999
 """Tests for P2WPKH address encoding and decoding."""
 
 # Imports
