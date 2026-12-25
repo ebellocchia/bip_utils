@@ -413,6 +413,30 @@ TEST_VECT = [
             "1D4eJS94heKPtAaU5jcfecMEk5i1vzEvAo",
         ],
     },
+    # BitVault
+    {
+        "coin": Bip44Coins.BITVAULT,
+        "names": ("BitVault", "BVT"),
+        "is_testnet": False,
+        "seed": b"5eb00bbddcf069084889a8ab9155568165f5c453ccb85e70811aaed6f6da5fc19a5ac40b389cd370d086206dec8aa6c43daea6690f20ad3d8d48b2d2ce9e38e4",
+        "ex_master": "xprv9s21ZrQH143K3GJpoapnV8SFfukcVBSfeCficPSGfubmSFDxo1kuHnLisriDvSnRRuL2Qrg5ggqHKNVpxR86QEC8w35uxmGoggxtQTPvfUu",
+        "wif_master": "T3s43sVqFkeDekXTCWzicJ3GuGZqyVUSn8v2JgHnrqgQUBe7VjkJ",
+        "account": {
+            "ex_pub": "xpub6BqTCJV5bHypoUTMJC2Tebq2w3kGuSj8JsiWLRLqxV5k5p3MiYG4DhbN4VFVnGgm8jbPFbhEmD1jz8Tx3Jq2SurLvmWC9DuHPNTwJ1LD7mW",
+            "ex_priv": "xprv9xr6nnxBkvRXazNtCAVTHTtJP1unVz1GwenuY2wEQ9YmD1iDAzwofuGtDCjWqBkdAKb2t3HKhxjQjD9R6Gmp4kZZNDcuxCxJzyzZurX7fWg",
+        },
+        "chain_ext": {
+            "ex_pub": "xpub6FQkrWsUMLAZfbraWag2LprT9s3MZQTxSHghUiQaWFprNNZQvyiUdRYBAqNSdCX9sPuvagtgtByW4M12tPmHgjgaZqk2wdBtrrotyitHYcY",
+            "ex_priv": "xprvA2RQT1LaWxcGT7n7QZ91yguibqCs9wk754m6gKzxwvHsVaEGPSQE5dDhKajZzNhWubdn3zWYuMNmtFd9MF4nvJmwUJiLM38T2xzoZFSvmvC",
+        },
+        "addresses": [
+            "MFk4cuFnu4nBJ3stzPYQvQJqXt8yj4RD7U",
+            "MEK6UatyW8gKmnN1W7H1vn6mix9zuETTmr",
+            "MXEH14XxZSKaoT9j5uPT3MwJLe2uGVSBw4",
+            "MJB6BJTN59ps7puDdvuX1XRHhG7gZn2mNW",
+            "MCm9xj2wDGcEZvgCCyMQmzzgLgy6Xvn1uo",
+        ],
+    },
     # Cardano Byron (Icarus)
     {
         "coin": Bip44Coins.CARDANO_BYRON_ICARUS,
@@ -2620,6 +2644,12 @@ TEST_VECT_DEFAULT_PATH = [
         "coin": Bip44Coins.BITCOIN_SV,
         "seed": b"5eb00bbddcf069084889a8ab9155568165f5c453ccb85e70811aaed6f6da5fc19a5ac40b389cd370d086206dec8aa6c43daea6690f20ad3d8d48b2d2ce9e38e4",
         "default_address": "1K6LZdwpKT5XkEZo2T2kW197aMXYbYMc4f",
+    },
+    # BitVault
+    {
+        "coin": Bip44Coins.BITVAULT,
+        "seed": b"5eb00bbddcf069084889a8ab9155568165f5c453ccb85e70811aaed6f6da5fc19a5ac40b389cd370d086206dec8aa6c43daea6690f20ad3d8d48b2d2ce9e38e4",
+        "default_address": "MFk4cuFnu4nBJ3stzPYQvQJqXt8yj4RD7U",
     },
     # Cardano Byron (Icarus)
     {

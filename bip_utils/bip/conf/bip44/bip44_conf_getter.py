@@ -54,6 +54,7 @@ class Bip44ConfGetterConst:
         Bip44Coins.BITCOIN_CASH_SLP_TESTNET: Bip44Conf.BitcoinCashSlpTestNet,
         Bip44Coins.BITCOIN_SV: Bip44Conf.BitcoinSvMainNet,
         Bip44Coins.BITCOIN_SV_TESTNET: Bip44Conf.BitcoinSvTestNet,
+        Bip44Coins.BITVAULT: Bip44Conf.BitVaultMainNet,
         Bip44Coins.CARDANO_BYRON_ICARUS: Bip44Conf.CardanoByronIcarus,
         Bip44Coins.CARDANO_BYRON_LEDGER: Bip44Conf.CardanoByronLedger,
         Bip44Coins.CELESTIA: Bip44Conf.Celestia,
