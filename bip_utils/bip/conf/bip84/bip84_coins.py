@@ -33,7 +33,9 @@ class Bip84Coins(BipCoins):
     # Main nets
     BITCOIN = auto()
     LITECOIN = auto()
+    MAZACOIN = auto()
     # Test nets
     BITCOIN_REGTEST = auto()
     BITCOIN_TESTNET = auto()
     LITECOIN_TESTNET = auto()
+    MAZACOIN_TESTNET = auto()

@@ -52,6 +52,8 @@ class Slip173:
     KAVA: str = "kava"
     LITECOIN_MAINNET: str = "ltc"
     LITECOIN_TESTNET: str = "tltc"
+    MAZACOIN_MAINNET: str = "maza"
+    MAZACOIN_TESTNET: str = "tmaza"
     NEUTRON: str = "neutron"
     OKEX_CHAIN: str = "ex"
     OSMOSIS: str = "osmo"

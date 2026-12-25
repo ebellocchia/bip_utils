@@ -36,6 +36,7 @@ class Slip44:
     LITECOIN: int = 2
     DOGECOIN: int = 3
     DASH: int = 5
+    MAZACOIN: int = 13
     DIGIBYTE: int = 20
     ETHEREUM: int = 60
     ETHEREUM_CLASSIC: int = 61
@@ -83,6 +84,7 @@ class Slip44:
     MAVRYK: int = 1969
     CARDANO: int = 1815
     TRIANGLES: int = 2223
+    BITVAULT: int = 2702
     AVALANCHE: int = 9000
     CELO: int = 52752
     KASPA: int = 111111

@@ -46,6 +46,7 @@ class Bip44Coins(BipCoins):
     BITCOIN_CASH = auto()
     BITCOIN_CASH_SLP = auto()
     BITCOIN_SV = auto()
+    BITVAULT = auto()
     CARDANO_BYRON_ICARUS = auto()
     CARDANO_BYRON_LEDGER = auto()
     CELESTIA = auto()
@@ -80,6 +81,7 @@ class Bip44Coins(BipCoins):
     KUSAMA_ED25519_SLIP = auto()
     LITECOIN = auto()
     MAVRYK = auto()
+    MAZACOIN = auto()
     METIS = auto()
     MONERO_ED25519_SLIP = auto()
     MONERO_SECP256K1 = auto()
@@ -131,6 +133,7 @@ class Bip44Coins(BipCoins):
     ERGO_TESTNET = auto()
     KASPA_TESTNET = auto()
     LITECOIN_TESTNET = auto()
+    MAZACOIN_TESTNET = auto()
     ZCASH_TESTNET = auto()
     # Append new main nets to preserve existing enum values.
     TRIANGLES = auto()

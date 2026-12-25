@@ -271,6 +271,30 @@ TEST_VECT = [
             "MTRfjyjqpjpc9YVDWqypV5Vw96uLZcUajY",
         ],
     },
+    # Mazacoin
+    {
+        "coin": Bip49Coins.MAZACOIN,
+        "names": ("Mazacoin", "MAZA"),
+        "is_testnet": False,
+        "seed": b"5eb00bbddcf069084889a8ab9155568165f5c453ccb85e70811aaed6f6da5fc19a5ac40b389cd370d086206dec8aa6c43daea6690f20ad3d8d48b2d2ce9e38e4",
+        "ex_master": "yprvABrGsX5C9jantZVwdwcQhDXkqsu4RoSAZKBwPnLA3uyeVM3C3fvTuqzru4fovMSLqYSqALGe9MBqCf7Pg7Y7CTsjoNnLYg6HxR2Xo44NX7E",
+        "wif_master": "a9hKVco1f8cpRbAKk9wapeaer8DA3aVLbLpHAUvLRorZz5FWzQAJ",
+        "account": {
+            "ex_pub": "ypub6WtTP7arDzuKbSiGPZaQGk1kDy2KNC9Q9M7ytmGVFLpiXtKxc2jiLwzPYnUGKZse5Y3ZuvH9AGkUHK75RHe1oBDAkF63Rj6dQityNotFugW",
+            "ex_priv": "yprvAHu6yc3xPdM2NxdoHY3Puc51fwBpxjRYn8CP6Nrsh1Hjf5zp4VRTo9fuhVbsvnkbjMAWGSME814x2tZjJYxVwhBLbgQfLRoCe3ZZTQCRPg6",
+        },
+        "chain_ext": {
+            "ex_pub": "ypub6YwLqG38zLDsbrnpANhJJ4K4soQTHhzvScR7oDLNyooyCtMhKTb2Kb9g3ZV4dffhVocpii4GcHBhazGaUjyP9wage8KPxJWX8LVQJEq61Zj",
+            "ex_priv": "yprvAKwzRkWF9xfaPNiM4MAHvvNLKmZxtFH55PVWzpvmRUGzL62YmvGmmnqCCJxKEUSh4v3aAMUkf6qeXgAe1Hm5nDAPEb8MiXdUgZf97UfyksA",
+        },
+        "addresses": [
+            "4tZQG9RwL7neKn64vb4348L9VaAxCXLAio",
+            "4vhBEevpS1N1iWEUfEYAByrmSkWXZjdjvX",
+            "4s2AfDLf7ansTVKnXwhiWg3yUck2AxG5ZK",
+            "4foDDSCiz5jy6hUBkUGbPUcgdENaCqBRJ4",
+            "4zXT2Mj8z3C1AkJMuyfhGmeiv84jtH4SXQ",
+        ],
+    },
     # Zcash
     {
         "coin": Bip49Coins.ZCASH,
@@ -552,6 +576,30 @@ TEST_VECT = [
             "QNgQY1LXiaTbckSzhGwPbVqYguPvq7FAU5",
         ],
     },
+    # Mazacoin test net
+    {
+        "coin": Bip49Coins.MAZACOIN_TESTNET,
+        "names": ("Mazacoin TestNet", "MAZA"),
+        "is_testnet": True,
+        "seed": b"5eb00bbddcf069084889a8ab9155568165f5c453ccb85e70811aaed6f6da5fc19a5ac40b389cd370d086206dec8aa6c43daea6690f20ad3d8d48b2d2ce9e38e4",
+        "ex_master": "uprv8tXDerPXZ1QsVNjUJWTurs9kA1KGfKUAts74GCkcXtU8GwnH33GDRbNJpEqTvipfCyycARtQJhmdfWf8oKt41X9LL1zeD2pLsWmxEk3VAwd",
+        "wif_master": "cNPn53CWHSMt3MMr3HrymFzxaeDwZrZF2yAEZJ7knzAFD3GTTi2x",
+        "account": {
+            "ex_pub": "upub5EFU65HtV5TeiSHmZZm7FUffBGy8UKeqp7vw43jYbvZPpoVsgU93oac7Wk3u6moKegAEWtGNF8DehrnHtv21XXEMYRUocHqguyjknFHYfgY",
+            "ex_priv": "uprv91G7gZkzehuMVxDJTYE6tLivdF8e4rvzSu1LFfKw3b2Qx1Aj8vpoFnHdfUZ3hmi9jsvPifmZ24RTN2KhwB8BfMLTVqaBReibyaFFcTP1s9n",
+        },
+        "chain_ext": {
+            "ex_pub": "upub5F7X3ZAt1HsUyFLTFU9vhKeGULy77aDoJFhscvGBV91tm2mzQ5egFGpeP4nGskwERwbU48g14qREqXJ388X8XBiaLm7PWwk3S45Fe3WAvdK",
+            "ex_priv": "uprv928Ae3dzAvKBkmFz9ScvLBhXvK8ci7Vww2nGpXrZvoUutESqrYLRhUWAXpK5acXh517npKuCpJ7NXaoWnLs1dLB9w3MHe3KNUm7hPENqMzt",
+        },
+        "addresses": [
+            "2JjEJkLA5oNcHGCczRAwdKE6UkgsbXZsRju",
+            "2JrNwCCMqFQS59DY1U7wpsdRBsNs34gcEm8",
+            "2JvdVwpm9eTCzxs6yP7eGBCwwHupRQvvxsU",
+            "2JknhM7szzikS6Had6AFu1p1WECW3Jw4byb",
+            "2JgcpY85z22hVw6aFspEpdoDpWUtZGTSZzX",
+        ],
+    },
     # Zcash test net
     {
         "coin": Bip49Coins.ZCASH_TESTNET,
@@ -628,6 +676,12 @@ TEST_VECT_DEFAULT_PATH = [
         "seed": b"5eb00bbddcf069084889a8ab9155568165f5c453ccb85e70811aaed6f6da5fc19a5ac40b389cd370d086206dec8aa6c43daea6690f20ad3d8d48b2d2ce9e38e4",
         "default_address": "M7wtsL7wSHDBJVMWWhtQfTMSYYkyooAAXM",
     },
+    # Mazacoin
+    {
+        "coin": Bip49Coins.MAZACOIN,
+        "seed": b"5eb00bbddcf069084889a8ab9155568165f5c453ccb85e70811aaed6f6da5fc19a5ac40b389cd370d086206dec8aa6c43daea6690f20ad3d8d48b2d2ce9e38e4",
+        "default_address": "4tZQG9RwL7neKn64vb4348L9VaAxCXLAio",
+    },
     # Zcash
     {
         "coin": Bip49Coins.ZCASH,
@@ -688,6 +742,12 @@ TEST_VECT_DEFAULT_PATH = [
         "coin": Bip49Coins.LITECOIN_TESTNET,
         "seed": b"5eb00bbddcf069084889a8ab9155568165f5c453ccb85e70811aaed6f6da5fc19a5ac40b389cd370d086206dec8aa6c43daea6690f20ad3d8d48b2d2ce9e38e4",
         "default_address": "QRHtkDQdVvNNwrVjEdeCGviCw7Ny3SNNiA",
+    },
+    # Mazacoin test net
+    {
+        "coin": Bip49Coins.MAZACOIN_TESTNET,
+        "seed": b"5eb00bbddcf069084889a8ab9155568165f5c453ccb85e70811aaed6f6da5fc19a5ac40b389cd370d086206dec8aa6c43daea6690f20ad3d8d48b2d2ce9e38e4",
+        "default_address": "2JjEJkLA5oNcHGCczRAwdKE6UkgsbXZsRju",
     },
     # Zcash test net
     {

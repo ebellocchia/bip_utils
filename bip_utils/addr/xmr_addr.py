@@ -107,6 +107,10 @@ class _XmrAddrUtils:
             if payment_id_bytes != payment_id_got_bytes:
                 raise ValueError(f"Invalid payment ID (expected {BytesUtils.ToHexString(payment_id_bytes)}, "
                                  f"got {BytesUtils.ToHexString(payment_id_got_bytes)})") from ex
+        else:
+            # A payment ID is expected, but the address does not contain it
+            if payment_id_bytes is not None:
+                raise ValueError("Invalid payment ID (not present in the address)")
 
         # Validate public spend key
         pub_spend_key_bytes = payload_bytes[:Ed25519MoneroPublicKey.CompressedLength()]

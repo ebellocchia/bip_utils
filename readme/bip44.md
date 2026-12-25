@@ -31,6 +31,7 @@ Supported coins enumerative for BIP-0044:
 |Bitcoin Cash|`Bip44Coins.BITCOIN_CASH`|`Bip44Coins.BITCOIN_CASH_TESTNET`|
 |[Bitcoin Cash SLP](https://reference.cash/protocol/slp)|`Bip44Coins.BITCOIN_CASH_SLP`|`Bip44Coins.BITCOIN_CASH_SLP_TESTNET`|
 |BitcoinSV|`Bip44Coins.BITCOIN_SV`|`Bip44Coins.BITCOIN_SV_TESTNET`|
+|BitVault|`Bip44Coins.BITVAULT`|-|
 |Cardano Byron (Icarus)|`Bip44Coins.CARDANO_BYRON_ICARUS`, see [Cardano](https://github.com/ebellocchia/bip_utils/tree/master/readme/cardano.md)|-|
 |Cardano Byron (Ledger)|`Bip44Coins.CARDANO_BYRON_LEDGER`, see [Cardano](https://github.com/ebellocchia/bip_utils/tree/master/readme/cardano.md)|-|
 |Celestia|`Bip44Coins.CELESTIA`|-|
@@ -65,6 +66,7 @@ Supported coins enumerative for BIP-0044:
 |Kusama (ed25519 SLIP-0010)|`Bip44Coins.KUSAMA_ED25519_SLIP`|-|
 |Litecoin|`Bip44Coins.LITECOIN`|`Bip44Coins.LITECOIN_TESTNET`|
 |Mavryk|`Bip44Coins.MAVRYK`|-|
+|Mazacoin|`Bip44Coins.MAZACOIN`|`Bip44Coins.MAZACOIN_TESTNET`|
 |Metis|`Bip44Coins.METIS`|-|
 |Monero (ed25519 SLIP-0010, please see the Monero paragraph below)|`Bip44Coins.MONERO_ED25519_SLIP`|-|
 |Monero (secp256k1, please see the Monero paragraph below)|`Bip44Coins.MONERO_SECP256K1`|-|
@@ -135,9 +137,10 @@ Supported coins enumerative for BIP-0049:
 |Dogecoin (__see note__)|`Bip49Coins.DOGECOIN`|`Bip49Coins.DOGECOIN_TESTNET`|
 |eCash (__see note__)|`Bip49Coins.ECASH`|`Bip49Coins.ECASH_TESTNET`|
 |Litecoin|`Bip49Coins.LITECOIN`|`Bip49Coins.LITECOIN_TESTNET`|
+|Mazacoin|`Bip49Coins.MAZACOIN`|`Bip49Coins.MAZACOIN_TESTNET`|
 |Zcash (__see note__)|`Bip49Coins.ZCASH`|`Bip49Coins.ZCASH_TESTNET`|
 
-**NOTE:** BIP-0049 addresses are P2SH-P2WPKH (i.e. SegWit nested in P2SH), so they are only safe for coins supporting SegWit (i.e. Bitcoin and Litecoin).\
+**NOTE:** BIP-0049 addresses are P2SH-P2WPKH (i.e. SegWit nested in P2SH), so they are only safe for coins supporting SegWit (i.e. Bitcoin, Litecoin and Mazacoin).\
 The other coins don't support SegWit: funds sent to their BIP-0049 addresses cannot be spent normally by the owner, and the address script doesn't check any signature (see [issue #117](https://github.com/ebellocchia/bip_utils/issues/117)).
 Therefore, using them issues a `FutureWarning`.
 
@@ -149,6 +152,7 @@ Supported coins enumerative for BIP-0084:
 |---|---|---|
 |Bitcoin|`Bip84Coins.BITCOIN`|`Bip84Coins.BITCOIN_TESTNET`|
 |Litecoin|`Bip84Coins.LITECOIN`|`Bip84Coins.LITECOIN_TESTNET`|
+|Mazacoin|`Bip84Coins.MAZACOIN`|`Bip84Coins.MAZACOIN_TESTNET`|
 
 #### BIP-0086
 
