@@ -116,6 +116,7 @@ class Bip44Coins(BipCoins):
     THETA = auto()
     THORCHAIN = auto()
     TON = auto()
+    TRIANGLES = auto()
     TRON = auto()
     VECHAIN = auto()
     VERGE = auto()
@@ -135,5 +136,3 @@ class Bip44Coins(BipCoins):
     LITECOIN_TESTNET = auto()
     MAZACOIN_TESTNET = auto()
     ZCASH_TESTNET = auto()
-    # Append new main nets to preserve existing enum values.
-    TRIANGLES = auto()
