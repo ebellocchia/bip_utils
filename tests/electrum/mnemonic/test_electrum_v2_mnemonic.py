@@ -210,6 +210,14 @@ class ElectrumV2MnemonicTests(unittest.TestCase):
             elif test["mnemonic_type"] == ElectrumV2MnemonicTypes.SEGWIT:
                 self.assertEqual(test["address"], ElectrumV2Segwit.FromSeed(seed).GetAddress(0, 0))
 
+    # Test seed generation with a passphrase (vector from Electrum tests)
+    def test_passphrase(self):
+        seed = ElectrumV2SeedGenerator(
+            "wild father tree among universe such mobile favorite target dynamic credit identify"
+        ).Generate("Did you ever hear the tragedy of Darth Plagueis the Wise?")
+        self.assertEqual(b"4aa29f2aeb0127efb55138ab9e7be83b36750358751906f86c662b21a1ea1370f949e6d1a12fa56d3d93cadda93038c76ac8118597364e46f5156fde6183c82f",
+                         binascii.hexlify(seed))
+
     # Test entropy generator and construction from valid entropy bit lengths
     def test_entropy_valid_bitlen(self):
         for test_bit_len in ElectrumV2EntropyBitLen:
