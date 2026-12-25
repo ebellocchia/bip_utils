@@ -129,6 +129,7 @@ Supported BIP coins:
 - Theta Network
 - THORChain
 - Ton
+- Triangles
 - Tron
 - VeChain
 - Verge
