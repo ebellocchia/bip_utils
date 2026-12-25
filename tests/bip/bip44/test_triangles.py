@@ -12,6 +12,7 @@ from bip_utils import (
     P2PKHAddrEncoder,
 )
 
+
 MNEMONIC = "abandon " * 11 + "about"
 CURRENT = (
     (0, "", "TWrw4PfBWQkanfBfEVrAhLkhjyJaMQLNE6"),
@@ -29,6 +30,7 @@ class TrianglesTests(unittest.TestCase):
     """Match the independent TRI7 wallet fixtures."""
 
     def test_current_addresses(self):
+        """Test addresses derived with the registered coin type."""
         for index, passphrase, expected in CURRENT:
             with self.subTest(index=index):
                 seed = Bip39SeedGenerator(MNEMONIC).Generate(passphrase)
@@ -39,6 +41,7 @@ class TrianglesTests(unittest.TestCase):
                 self.assertEqual(derived.PublicKey().ToAddress(), expected)
 
     def test_legacy_explicit_derivation_only(self):
+        """Test legacy addresses derived with an explicit path."""
         # 2222 is allocated to Coinweb, not TRI. Do not register it.
         for index, passphrase, expected in LEGACY:
             with self.subTest(index=index):
@@ -53,6 +56,7 @@ class TrianglesTests(unittest.TestCase):
                 )
 
     def test_serialization_prefixes(self):
+        """Test address, WIF and extended key prefixes."""
         seed = Bip39SeedGenerator(MNEMONIC).Generate()
         root = Bip44.FromSeed(seed, Bip44Coins.TRIANGLES)
         derived = root.DeriveDefaultPath()
@@ -65,6 +69,7 @@ class TrianglesTests(unittest.TestCase):
         self.assertEqual(public_payload[:4], bytes.fromhex("0488b21e"))
 
     def test_public_key_only(self):
+        """Test construction from a public key only."""
         public_key = bytes.fromhex(
             "03a6212cad0d8dd17792309c23668ba37aceaf38bbe7e4e6f67e0f4dfeb18579a1"
         )
