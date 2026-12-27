@@ -112,6 +112,21 @@ TEST_VECT = [
     },
 ]
 
+# Mnemonics with 3-words chunks that don't fit in 32-bit, so they are decoded to an odd-length hex string.
+# Electrum never generated them but it accepts them (ref spesmilo/electrum#3149).
+TEST_VECT_ODD_LENGTH_HEX = [
+    # From Electrum tests (tests/test_wallet_vertical.py, test_electrum_seed_old_odd_length_hex)
+    {
+        "entropy_hex": "976741d01001ab4b7a17d6ce83a1bca93",
+        "mnemonic": "early given garden bond decay curtain companion random storm chair learn lust",
+        "seed": b"b6d834b106053b623c8b12ea487edb974662b9ce2de7c554b69933f742fd9c39",
+        "pub_key": "8ecdca16d021e997c2d01fc14d95de1ef4baf28ee2425e67646a769f45f2d8174ecf5e930b600b969dec9e0ceecc01e5cd2b7aea7d70bf2b37ee9a849f90254f",
+        "address": "1BjZwfcsFcS6NKiLTWZrSCb7AQTiNDtzgK",
+        "change_address": "14dEHoXTPk67jws7FtsVHfnhVpeonDdXRc",
+        "lang": ElectrumV1Languages.ENGLISH,
+    },
+]
+
 # Tests for invalid mnemonics
 TEST_VECT_MNEMONIC_INVALID = [
     # Wrong length
@@ -168,6 +183,8 @@ class ElectrumV1MnemonicTests(unittest.TestCase):
             # Test decoder (automatic language detection)
             entropy = ElectrumV1MnemonicDecoder().Decode(mnemonic)
             self.assertEqual(test["entropy"], binascii.hexlify(entropy))
+            # Test decoder to hex string
+            self.assertEqual(test["entropy"].decode(), ElectrumV1MnemonicDecoder(lang).DecodeToHex(mnemonic))
 
             # Test seed generator
             seed = ElectrumV1SeedGenerator(mnemonic, lang).Generate()
@@ -175,6 +192,23 @@ class ElectrumV1MnemonicTests(unittest.TestCase):
 
             # Test address
             self.assertEqual(test["address"], ElectrumV1.FromSeed(seed).GetAddress(0, 0))
+
+    # Test mnemonics decoded to an odd-length hex string
+    def test_odd_length_hex(self):
+        for test in TEST_VECT_ODD_LENGTH_HEX:
+            lang = test["lang"]
+
+            self.assertTrue(ElectrumV1MnemonicValidator(lang).IsValid(test["mnemonic"]))
+
+            seed = ElectrumV1SeedGenerator(test["mnemonic"], lang).Generate()
+            self.assertEqual(test["seed"], binascii.hexlify(seed))
+
+            electrum_v1 = ElectrumV1.FromSeed(seed)
+            self.assertEqual(test["pub_key"], electrum_v1.MasterPublicKey().RawUncompressed().ToHex()[2:])
+            self.assertEqual(test["address"], electrum_v1.GetAddress(0, 0))
+            self.assertEqual(test["change_address"], electrum_v1.GetAddress(1, 0))
+
+            self.assertEqual(test["entropy_hex"], ElectrumV1MnemonicDecoder(lang).DecodeToHex(test["mnemonic"]))
 
     # Test entropy generator and construction from valid entropy bit lengths
     def test_entropy_valid_bitlen(self):
