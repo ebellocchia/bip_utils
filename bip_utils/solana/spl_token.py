@@ -26,7 +26,8 @@
 from typing import List
 
 from bip_utils.addr import SolAddrDecoder
-from bip_utils.base58 import Base58Encoder
+from bip_utils.addr.addr_dec_utils import AddrDecUtils
+from bip_utils.base58 import Base58Decoder, Base58Encoder
 from bip_utils.ecc import Ed25519PublicKey
 from bip_utils.utils.crypto import Sha256
 from bip_utils.utils.misc import IntegerUtils
@@ -99,10 +100,14 @@ class SplToken:
         Raises:
             ValueError: If the account address cannot be found or the specified addresses or ID are not valid
         """
+        # A token mint can be a PDA, so it may not lie on the ed25519 curve
+        token_mint_bytes = Base58Decoder.Decode(token_mint_addr)
+        AddrDecUtils.ValidateLength(token_mint_bytes, Ed25519PublicKey.CompressedLength() - 1)
+
         seeds = [
             SolAddrDecoder.DecodeAddr(wallet_addr),
             SolAddrDecoder.DecodeAddr(token_program_id),
-            SolAddrDecoder.DecodeAddr(token_mint_addr),
+            token_mint_bytes,
         ]
         return cls.FindPda(seeds, SplTokenConst.DEF_PROGRAM_ID)
 

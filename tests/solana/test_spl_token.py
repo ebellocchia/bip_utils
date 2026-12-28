@@ -52,6 +52,17 @@ TEST_VECT = [
         "token_mint_address": "EqWCKXfs3x47uVosDpTRgFniThL9Y8iCztJaapxbEaVX",
         "pda": "2RrmLGk8eT68BzivXqDFNP4QkHT34BemXC1YjMWJ493E",
     },
+    # Token mints that are PDAs, i.e. not on the ed25519 curve (Wormhole WETH and WBTC)
+    {
+        "wallet_address": "9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM",
+        "token_mint_address": "7vfCXTUXx5WJV5JADk17DUJ4ksgau7utNKj4b963voxs",
+        "pda": "3uUC93YVeYAHf7UaYnraDBDgU14PASSwMU1Sc7c5fZ7j",
+    },
+    {
+        "wallet_address": "9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM",
+        "token_mint_address": "3NZ9JMVBmGAqocybic2c7LQCJScmgsAZ6vQqTDzcqmJh",
+        "pda": "ELVe8GF4RzzDjoF884nCeGX6fyChRUZ9NHnaHh6V6P5j",
+    },
 ]
 
 
