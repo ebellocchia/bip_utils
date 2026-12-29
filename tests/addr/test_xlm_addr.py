@@ -19,10 +19,16 @@
 # THE SOFTWARE.
 
 # Imports
-from bip_utils import XlmAddr, XlmAddrDecoder, XlmAddrEncoder, XlmAddrTypes
+import binascii
+
+from bip_utils import Ed25519PrivateKey, XlmAddr, XlmAddrDecoder, XlmAddrEncoder, XlmAddrTypes
 from tests.addr.test_addr_base import AddrBaseTests
 from tests.addr.test_addr_const import TEST_ED25519_ADDR_INVALID_KEY_TYPES
-from tests.ecc.test_ecc import TEST_VECT_ED25519_PUB_KEY_INVALID, Ed25519PublicKey
+from tests.ecc.test_ecc import (
+    TEST_VECT_ED25519_PRIV_KEY_INVALID,
+    TEST_VECT_ED25519_PUB_KEY_INVALID,
+    Ed25519PublicKey,
+)
 
 
 # Some random public keys
@@ -67,6 +73,34 @@ TEST_VECT = [
     },
 ]
 
+# Secret seeds from SEP-0005 (test 1), some of them are not valid ed25519 points
+TEST_VECT_PRIV_KEY = [
+    {
+        "pub_key": b"4d691bc19b44a1383b1a0a130aaca3e05c3c1a371dbe45930ef9b761f7a74691",
+        "address_dec": b"4d691bc19b44a1383b1a0a130aaca3e05c3c1a371dbe45930ef9b761f7a74691",
+        "address_params": {
+            "addr_type": XlmAddrTypes.PRIV_KEY,
+        },
+        "address": "SBGWSG6BTNCKCOB3DIFBGCVMUPQFYPA2G4O34RMTB343OYPXU5DJDVMN",
+    },
+    {
+        "pub_key": b"5965b6bfe85e8d543c36bf1b39800d633948bfdf742160d522f2391c57b0b055",
+        "address_dec": b"5965b6bfe85e8d543c36bf1b39800d633948bfdf742160d522f2391c57b0b055",
+        "address_params": {
+            "addr_type": XlmAddrTypes.PRIV_KEY,
+        },
+        "address": "SBMWLNV75BPI2VB4G27RWOMABVRTSSF7352CCYGVELZDSHCXWCYFKXIX",
+    },
+    {
+        "pub_key": b"9e2c6c443b1cfd4c03957448b5b90b4e133f95deaa673a28257d04aee3eb5824",
+        "address_dec": b"9e2c6c443b1cfd4c03957448b5b90b4e133f95deaa673a28257d04aee3eb5824",
+        "address_params": {
+            "addr_type": XlmAddrTypes.PRIV_KEY,
+        },
+        "address": "SCPCY3CEHMOP2TADSV2ERNNZBNHBGP4V32VGOORIEV6QJLXD5NMCJUXI",
+    },
+]
+
 # Tests for decoding with invalid strings
 TEST_VECT_DEC_INVALID = [
     # Invalid address type
@@ -90,10 +124,12 @@ class XlmAddrTests(AddrBaseTests):
     # Test encode key
     def test_encode_key(self):
         self._test_encode_key(XlmAddrEncoder, Ed25519PublicKey, TEST_VECT)
+        self._test_encode_key(XlmAddrEncoder, Ed25519PrivateKey, TEST_VECT_PRIV_KEY)
 
     # Test decode address
     def test_decode_addr(self):
         self._test_decode_addr(XlmAddrDecoder, TEST_VECT)
+        self._test_decode_addr(XlmAddrDecoder, TEST_VECT_PRIV_KEY)
 
     # Test invalid decoding
     def test_invalid_dec(self):
@@ -112,8 +148,22 @@ class XlmAddrTests(AddrBaseTests):
             {
                 "addr_type": XlmAddrTypes.PUB_KEY,
             },
-            TEST_ED25519_ADDR_INVALID_KEY_TYPES,
+            [
+                Ed25519PrivateKey.FromBytes(binascii.unhexlify(TEST_VECT_PRIV_KEY[0]["pub_key"])),
+                *TEST_ED25519_ADDR_INVALID_KEY_TYPES,
+            ],
             TEST_VECT_ED25519_PUB_KEY_INVALID
+        )
+        self._test_invalid_keys(
+            XlmAddrEncoder,
+            {
+                "addr_type": XlmAddrTypes.PRIV_KEY,
+            },
+            [
+                Ed25519PublicKey.FromBytes(binascii.unhexlify(TEST_VECT[0]["pub_key"])),
+                *TEST_ED25519_ADDR_INVALID_KEY_TYPES,
+            ],
+            TEST_VECT_ED25519_PRIV_KEY_INVALID
         )
 
     # Test invalid parameters
