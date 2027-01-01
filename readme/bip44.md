@@ -124,6 +124,10 @@ ECDSA addresses can be generated with `KasAddrEncoder` by specifying `KasAddrTyp
 - `Bip44Coins.NOSTR` derives keys as defined by [NIP-06](https://github.com/nostr-protocol/nips/blob/master/06.md), i.e. with the path `m/44'/1237'/<account>'/0/0`, so only the account index shall be changed.
 The address is the public key in *npub* format and the private key can be encoded in *nsec* format with `NostrNsecEncoder` (see [Nostr](https://github.com/ebellocchia/bip_utils/tree/master/readme/utility/nostr.md)).\
   Please note that NIP-06 is marked as unrecommended by Nostr developers, who suggest using a single *nsec*. The Nostr application of [BIP-0085](https://github.com/ebellocchia/bip_utils/tree/master/readme/bip85.md) is an alternative way of deriving Nostr keys from a seed.
+- `Bip44Coins.TEZOS` and `Bip44Coins.MAVRYK` use the ed25519 curve, so they generate *tz1*/*mv1* addresses.
+To generate *tz2*/*mv2* and *tz3*/*mv3* addresses, derive the keys with `Bip32Slip10Secp256k1` and `Bip32Slip10Nist256p1` and encode them with `XtzAddrEncoder`/`MvrkAddrEncoder`.\
+  Please note that the [Taquito](https://github.com/ecadlabs/taquito) library, and so the wallets using it to derive these keys (e.g. Umami), doesn't follow BIP-0032 when a private key in the derivation path starts with a zero byte.
+Therefore, *tz2*/*mv2* and *tz3*/*mv3* addresses derived from a mnemonic can be different from those wallets (about 1.5% of the cases with the path `m/44'/1729'/0'/0'`). *tz1*/*mv1* addresses are not affected.
 
 #### BIP-0049
 
