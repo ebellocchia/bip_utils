@@ -173,6 +173,30 @@ TEST_VECT = [
             "7iWwAjC3qd3uBPkkAZsLjcjtQNP8maaBfB",
         ],
     },
+    # Digibyte
+    {
+        "coin": Bip49Coins.DIGIBYTE,
+        "names": ("Digibyte", "DGB"),
+        "is_testnet": False,
+        "seed": b"5eb00bbddcf069084889a8ab9155568165f5c453ccb85e70811aaed6f6da5fc19a5ac40b389cd370d086206dec8aa6c43daea6690f20ad3d8d48b2d2ce9e38e4",
+        "ex_master": "yprvABrGsX5C9jantZVwdwcQhDXkqsu4RoSAZKBwPnLA3uyeVM3C3fvTuqzru4fovMSLqYSqALGe9MBqCf7Pg7Y7CTsjoNnLYg6HxR2Xo44NX7E",
+        "wif_master": "Kx2nc8CerNfcsutaet3rPwVtxQvXuQTYxw1mSsfFHsWExJ9xVpLf",
+        "account": {
+            "ex_pub": "ypub6YAzMR6Pck8es9hsWTDoHUw95DS2ajZtmf6k9epK6aUoteJe5LWEtsW6ys97MqeK18CJe2MDYXWaitVDwogT46t6F7uGrHHk9VHzvxoX5in",
+            "ex_priv": "yprvAKBdwuZVnNaMefdQQRgnvLzQXBbYBGr3QSB9MGQhYEwq1qyVXoBzM5Bd8dEVpgNzdxJZTZ24YxAL2evQtevScz6iTV4rDURy3cbNoo7rooW",
+        },
+        "chain_ext": {
+            "ex_pub": "ypub6ZRENfyheP9T3ExHHakaMB3eCynJLuvRRdSLdSBnhF2fX5Z4SDgq35x9kRVTgTagTC9xphS3C2A7oQVDZDqhYCj6GXSuD5HhQ3hSuJdWHr8",
+            "ex_priv": "yprvALRsyASop1b9pkspBZDZz36uewwowTCa4QWjq3nB8uVgeHDutgNaVHdfuAneafPkxrEazb7jZC4j2BZaqG2Uv7HE9Z5GC58Bw7rK5U1Z5Pu",
+        },
+        "addresses": [
+            "SQ9EXABrHztGgefL9aH3FyeRjowdjtLfn4",
+            "SToCoEx2uDXQNnH8WPXi7kGirPBez6Kqmh",
+            "Sh5YJm1aTn7NkUtPRM5cDbVW3UQpzCSr56",
+            "SgA3YxdxYgzGNFC186hwCAoGAHHD8AXjea",
+            "SerRKZBu6fcwqJcbWRPw9DiTT3YXFjWq1K",
+        ],
+    },
     # Dogecoin
     {
         "coin": Bip49Coins.DOGECOIN,
@@ -657,6 +681,12 @@ TEST_VECT_DEFAULT_PATH = [
         "coin": Bip49Coins.DASH,
         "seed": b"5eb00bbddcf069084889a8ab9155568165f5c453ccb85e70811aaed6f6da5fc19a5ac40b389cd370d086206dec8aa6c43daea6690f20ad3d8d48b2d2ce9e38e4",
         "default_address": "7bG9yjGpzvKvffhHkCkDRsLLZ5iJxyDcX7",
+    },
+    # Digibyte
+    {
+        "coin": Bip49Coins.DIGIBYTE,
+        "seed": b"5eb00bbddcf069084889a8ab9155568165f5c453ccb85e70811aaed6f6da5fc19a5ac40b389cd370d086206dec8aa6c43daea6690f20ad3d8d48b2d2ce9e38e4",
+        "default_address": "SQ9EXABrHztGgefL9aH3FyeRjowdjtLfn4",
     },
     # Dogecoin
     {

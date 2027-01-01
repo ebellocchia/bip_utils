@@ -109,6 +109,8 @@ The code is structured so that it can be easily extended with other coins if nee
 
 **NOTES**
 
+- DigiByte coins use the DigiByte coin index (i.e. *20*), like Trezor and Trust Wallet.
+DigiByte Core uses the Bitcoin coin index (i.e. *0*) for its own wallets, thus resulting in different addresses.
 - `Bip44Coins.HARMONY_ONE_ETH` generates the address using the Harmony One coin index (i.e. *1023*).
 This is the behavior of the official Harmony One wallet and the Ethereum address that you get in the Harmony One explorer.\
   However, if you just add the Harmony One network in Metamask, Metamask will use the Ethereum coin index (i.e. *60*) thus resulting in a different address.
@@ -134,13 +136,14 @@ Supported coins enumerative for BIP-0049:
 |[Bitcoin Cash SLP](https://reference.cash/protocol/slp) (__see note__)|`Bip49Coins.BITCOIN_CASH_SLP`|`Bip49Coins.BITCOIN_CASH_SLP_TESTNET`|
 |BitcoinSV (__see note__)|`Bip49Coins.BITCOIN_SV`|`Bip49Coins.BITCOIN_SV_TESTNET`|
 |Dash (__see note__)|`Bip49Coins.DASH`|`Bip49Coins.DASH_TESTNET`|
+|Digibyte|`Bip49Coins.DIGIBYTE`|-|
 |Dogecoin (__see note__)|`Bip49Coins.DOGECOIN`|`Bip49Coins.DOGECOIN_TESTNET`|
 |eCash (__see note__)|`Bip49Coins.ECASH`|`Bip49Coins.ECASH_TESTNET`|
 |Litecoin|`Bip49Coins.LITECOIN`|`Bip49Coins.LITECOIN_TESTNET`|
 |Mazacoin|`Bip49Coins.MAZACOIN`|`Bip49Coins.MAZACOIN_TESTNET`|
 |Zcash (__see note__)|`Bip49Coins.ZCASH`|`Bip49Coins.ZCASH_TESTNET`|
 
-**NOTE:** BIP-0049 addresses are P2SH-P2WPKH (i.e. SegWit nested in P2SH), so they are only safe for coins supporting SegWit (i.e. Bitcoin, Litecoin and Mazacoin).\
+**NOTE:** BIP-0049 addresses are P2SH-P2WPKH (i.e. SegWit nested in P2SH), so they are only safe for coins supporting SegWit (i.e. Bitcoin, Digibyte, Litecoin and Mazacoin).\
 The other coins don't support SegWit: funds sent to their BIP-0049 addresses cannot be spent normally by the owner, and the address script doesn't check any signature (see [issue #117](https://github.com/ebellocchia/bip_utils/issues/117)).
 Therefore, using them issues a `FutureWarning`.
 
@@ -151,6 +154,7 @@ Supported coins enumerative for BIP-0084:
 |Coin|Main net enum|Test net enum|
 |---|---|---|
 |Bitcoin|`Bip84Coins.BITCOIN`|`Bip84Coins.BITCOIN_TESTNET`|
+|Digibyte|`Bip84Coins.DIGIBYTE`|-|
 |Litecoin|`Bip84Coins.LITECOIN`|`Bip84Coins.LITECOIN_TESTNET`|
 |Mazacoin|`Bip84Coins.MAZACOIN`|`Bip84Coins.MAZACOIN_TESTNET`|
 

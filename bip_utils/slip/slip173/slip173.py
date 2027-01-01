@@ -43,6 +43,7 @@ class Slip173:
     CELESTIA: str = "celestia"
     COSMOS: str = "cosmos"
     CRONOS_POS: str = "cro"
+    DIGIBYTE: str = "dgb"
     DYDX: str = "dydx"
     ELROND: str = "erd"
     FETCH_AI: str = "fetch"

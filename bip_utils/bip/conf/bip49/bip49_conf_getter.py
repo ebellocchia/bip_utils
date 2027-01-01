@@ -46,6 +46,7 @@ class Bip49ConfGetterConst:
         Bip49Coins.BITCOIN_SV_TESTNET: Bip49Conf.BitcoinSvTestNet,
         Bip49Coins.DASH: Bip49Conf.DashMainNet,
         Bip49Coins.DASH_TESTNET: Bip49Conf.DashTestNet,
+        Bip49Coins.DIGIBYTE: Bip49Conf.DigibyteMainNet,
         Bip49Coins.DOGECOIN: Bip49Conf.DogecoinMainNet,
         Bip49Coins.DOGECOIN_TESTNET: Bip49Conf.DogecoinTestNet,
         Bip49Coins.ECASH: Bip49Conf.EcashMainNet,

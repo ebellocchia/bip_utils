@@ -381,6 +381,7 @@ class CoinsConf:
         params={
             "p2pkh_net_ver": b"\x1e",
             "p2sh_net_ver": b"\x3f",
+            "p2wpkh_hrp": Slip173.DIGIBYTE,
             "wif_net_ver": b"\x80",
         },
     )

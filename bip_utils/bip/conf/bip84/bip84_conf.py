@@ -82,6 +82,21 @@ class Bip84Conf:
         },
     )
 
+    # Configuration for Digibyte main net
+    DigibyteMainNet: BipCoinConf = BipCoinConf(
+        coin_names=CoinsConf.DigibyteMainNet.CoinNames(),
+        coin_idx=Slip44.DIGIBYTE,
+        is_testnet=False,
+        def_path=DER_PATH_NON_HARDENED_FULL,
+        key_net_ver=_BIP84_BTC_KEY_NET_VER_MAIN,
+        wif_net_ver=CoinsConf.DigibyteMainNet.ParamByKey("wif_net_ver"),
+        bip32_cls=Bip32Slip10Secp256k1,
+        addr_cls=P2WPKHAddrEncoder,
+        addr_params={
+            "hrp": CoinsConf.DigibyteMainNet.ParamByKey("p2wpkh_hrp"),
+        },
+    )
+
     # Configuration for Litecoin main net
     LitecoinMainNet: BipCoinConf = BipCoinConf(
         coin_names=CoinsConf.LitecoinMainNet.CoinNames(),

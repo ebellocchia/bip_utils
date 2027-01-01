@@ -52,6 +52,30 @@ TEST_VECT = [
             "bc1qm97vqzgj934vnaq9s53ynkyf9dgr05rargr04n",
         ],
     },
+    # Digibyte
+    {
+        "coin": Bip84Coins.DIGIBYTE,
+        "names": ("Digibyte", "DGB"),
+        "is_testnet": False,
+        "seed": b"5eb00bbddcf069084889a8ab9155568165f5c453ccb85e70811aaed6f6da5fc19a5ac40b389cd370d086206dec8aa6c43daea6690f20ad3d8d48b2d2ce9e38e4",
+        "ex_master": "zprvAWgYBBk7JR8Gjrh4UJQ2uJdG1r3WNRRfURiABBE3RvMXYSrRJL62XuezvGdPvG6GFBZduosCc1YP5wixPox7zhZLfiUm8aunE96BBa4Kei5",
+        "wif_master": "Kx2nc8CerNfcsutaet3rPwVtxQvXuQTYxw1mSsfFHsWExJ9xVpLf",
+        "account": {
+            "ex_pub": "zpub6qSFywPULarUNuzKdbWVZwFpYnb2igv9AqLCufRkXwWfexmdhkAgAsosnc3UiYaBNWBHm3DpuCfmwEG9g27X5t6vKGuLq7jvtsmLoCBMw3j",
+            "ex_priv": "zprvAcSuaRraWDJBARurXZyVCoK5zkkYKECHocQc7H28ybygnASVACrRd5VPwM2nYKALEtwfpajzXBzefCowJMV8yHtiqjo4QzxZe5L8exM4Q9h",
+        },
+        "chain_ext": {
+            "ex_pub": "zpub6tPrdmFrHa6rRuuzu6SxbgzHG7DopNNCb7cFoMLriczw2xD3N1ZpDRdLXHCQxeefExpFT52Joar3h8StQef6oE9hCbQy8ffWriRMFf7ejHK",
+            "ex_priv": "zprvAfQWEFixTCYZDRqXo4uxEZ3Yi5PKQueMDtgezxwFAHTxA9stpUFZfdJrg1kjYDv9j6rXyzn5bd6TJBUtqR1P4dovDEXDMCiFzU9gZxJqh3A",
+        },
+        "addresses": [
+            "dgb1q9gmf0pv8jdymcly6lz6fl7lf6mhslsd72e2jq8",
+            "dgb1qg2qjk6wgrcqpnr7l2fvy2me9x0xc6czsehk7jt",
+            "dgb1qfqnjvjzumxt0yfvyjalg9ggts8ey85lmuc3wft",
+            "dgb1qyelz02cwj2w464lhax28e0yhg0juu97mr3etqg",
+            "dgb1qt57w2qg94pgyqh9vse2knm6hqtv58ngfd4hnkl",
+        ],
+    },
     # Litecoin
     {
         "coin": Bip84Coins.LITECOIN,
@@ -206,6 +230,12 @@ TEST_VECT_DEFAULT_PATH = [
         "coin": Bip84Coins.BITCOIN,
         "seed": b"5eb00bbddcf069084889a8ab9155568165f5c453ccb85e70811aaed6f6da5fc19a5ac40b389cd370d086206dec8aa6c43daea6690f20ad3d8d48b2d2ce9e38e4",
         "default_address": "bc1qcr8te4kr609gcawutmrza0j4xv80jy8z306fyu",
+    },
+    # Digibyte (address from the Trust Wallet tests)
+    {
+        "coin": Bip84Coins.DIGIBYTE,
+        "seed": b"577cd910aede2582668a741d476b45e7998e905a4286f701b87b25923501f9d4ea19513b460bcccbc069ebbe4327a59af3d6463045c4b6fa21a5e7004ccfcc3e",
+        "default_address": "dgb1qtjgmerfqwdffyf8ghcrkgy52cghsqptynmyswu",
     },
     # Litecoin
     {

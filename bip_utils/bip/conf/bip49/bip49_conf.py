@@ -226,6 +226,21 @@ class Bip49Conf:
         },
     )
 
+    # Configuration for Digibyte main net
+    DigibyteMainNet: BipCoinConf = BipCoinConf(
+        coin_names=CoinsConf.DigibyteMainNet.CoinNames(),
+        coin_idx=Slip44.DIGIBYTE,
+        is_testnet=False,
+        def_path=DER_PATH_NON_HARDENED_FULL,
+        key_net_ver=_BIP49_BTC_KEY_NET_VER_MAIN,
+        wif_net_ver=CoinsConf.DigibyteMainNet.ParamByKey("wif_net_ver"),
+        bip32_cls=Bip32Slip10Secp256k1,
+        addr_cls=P2SHAddrEncoder,
+        addr_params={
+            "net_ver": CoinsConf.DigibyteMainNet.ParamByKey("p2sh_net_ver"),
+        },
+    )
+
     # Configuration for Dogecoin main net
     DogecoinMainNet: BipCoinConf = BipCoinConf(
         coin_names=CoinsConf.DogecoinMainNet.CoinNames(),

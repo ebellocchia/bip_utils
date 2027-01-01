@@ -32,6 +32,7 @@ class Bip84Coins(BipCoins):
 
     # Main nets
     BITCOIN = auto()
+    DIGIBYTE = auto()
     LITECOIN = auto()
     MAZACOIN = auto()
     # Test nets

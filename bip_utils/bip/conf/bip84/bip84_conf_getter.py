@@ -37,6 +37,7 @@ class Bip84ConfGetterConst:
         Bip84Coins.BITCOIN: Bip84Conf.BitcoinMainNet,
         Bip84Coins.BITCOIN_REGTEST: Bip84Conf.BitcoinRegTest,
         Bip84Coins.BITCOIN_TESTNET: Bip84Conf.BitcoinTestNet,
+        Bip84Coins.DIGIBYTE: Bip84Conf.DigibyteMainNet,
         Bip84Coins.LITECOIN: Bip84Conf.LitecoinMainNet,
         Bip84Coins.LITECOIN_TESTNET: Bip84Conf.LitecoinTestNet,
         Bip84Coins.MAZACOIN: Bip84Conf.MazacoinMainNet,

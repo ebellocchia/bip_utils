@@ -36,6 +36,7 @@ class Bip49Coins(BipCoins):
     BITCOIN_CASH_SLP = auto()
     BITCOIN_SV = auto()
     DASH = auto()
+    DIGIBYTE = auto()
     DOGECOIN = auto()
     ECASH = auto()
     LITECOIN = auto()
