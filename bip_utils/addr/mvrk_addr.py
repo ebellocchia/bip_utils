@@ -39,9 +39,9 @@ from bip_utils.utils.crypto import Blake2b160
 class MvrkAddrPrefixes(Enum):
     """Enumerative for Mavryk address prefixes."""
 
-    MV1 = b"\x05\xBA\xC4"
-    MV2 = b"\x05\xBA\xC7"
-    MV3 = b"\x05\xBA\xC9"
+    MV1 = b"\x05\xBA\xC4"    # ed25519
+    MV2 = b"\x05\xBA\xC7"    # secp256k1
+    MV3 = b"\x05\xBA\xC9"    # nist256p1
 
 
 class MvrkAddrDecoder(IAddrDecoder):
@@ -115,7 +115,7 @@ class MvrkAddrEncoder(IAddrEncoder):
 
         Raises:
             ValueError: If the public key is not valid
-            TypeError: If the public key is not ed25519 or the prefix is not a MvrkAddrPrefixes enum
+            TypeError: If the public key curve does not match the prefix or the prefix is not a MvrkAddrPrefixes enum
         """
 
         # Get and check prefix
@@ -123,11 +123,17 @@ class MvrkAddrEncoder(IAddrEncoder):
         if not isinstance(prefix, MvrkAddrPrefixes):
             raise TypeError("Address type is not an enumerative of MvrkAddrPrefixes")
 
-        # Get public key
-        pub_key_obj = AddrKeyValidator.ValidateAndGetEd25519Key(pub_key)
+        # Get public key, the curve depends on the prefix
+        if prefix == MvrkAddrPrefixes.MV1:
+            # The first byte of ed25519 keys is not part of the key
+            pub_key_bytes = AddrKeyValidator.ValidateAndGetEd25519Key(pub_key).RawCompressed().ToBytes()[1:]
+        elif prefix == MvrkAddrPrefixes.MV2:
+            pub_key_bytes = AddrKeyValidator.ValidateAndGetSecp256k1Key(pub_key).RawCompressed().ToBytes()
+        else:
+            pub_key_bytes = AddrKeyValidator.ValidateAndGetNist256p1Key(pub_key).RawCompressed().ToBytes()
 
         # Compute Blake2b and encode in base58 with checksum
-        blake_bytes = Blake2b160.QuickDigest(pub_key_obj.RawCompressed().ToBytes()[1:])
+        blake_bytes = Blake2b160.QuickDigest(pub_key_bytes)
 
         return Base58Encoder.CheckEncode(prefix.value + blake_bytes)
 

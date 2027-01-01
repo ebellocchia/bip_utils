@@ -21,8 +21,19 @@
 # Imports
 from bip_utils import MvrkAddr, MvrkAddrDecoder, MvrkAddrEncoder, MvrkAddrPrefixes
 from tests.addr.test_addr_base import AddrBaseTests
-from tests.addr.test_addr_const import TEST_ED25519_ADDR_INVALID_KEY_TYPES
-from tests.ecc.test_ecc import TEST_VECT_ED25519_PUB_KEY_INVALID, Ed25519PublicKey
+from tests.addr.test_addr_const import (
+    TEST_ED25519_ADDR_INVALID_KEY_TYPES,
+    TEST_NIST256P1_ADDR_INVALID_KEY_TYPES,
+    TEST_SECP256K1_ADDR_INVALID_KEY_TYPES,
+)
+from tests.ecc.test_ecc import (
+    TEST_VECT_ED25519_PUB_KEY_INVALID,
+    TEST_VECT_NIST256P1_PUB_KEY_INVALID,
+    TEST_VECT_SECP256K1_PUB_KEY_INVALID,
+    Ed25519PublicKey,
+    Nist256p1PublicKey,
+    Secp256k1PublicKey,
+)
 
 
 # Some random public keys
@@ -69,6 +80,38 @@ TEST_VECT = [
     },
 ]
 
+# Same key of the Tezos tz2 test vector (the public key hash is the same)
+TEST_VECT_SECP256K1 = [
+    {
+        "pub_key": b"03df5c30211ca0f6a799fa326d26662ea798858c2cbf5468b6b447869310feccbb",
+        "address_dec": b"4b7c404fd4fbcf931cde0a8971caf76f53c8e5c0",
+        "address_params": {
+            "prefix": MvrkAddrPrefixes.MV2,
+        },
+        "address": "mv2SuSUYr5YRccV2oWJzLZBcisnv3J963Tnn",
+    },
+]
+
+# From the yes_wallet documentation of mavryk-protocol
+TEST_VECT_NIST256P1 = [
+    {
+        "pub_key": b"02231e749ff2aba68ce36bff9021fcfe8d9c1412a4b2cd3c7cb21c65e98f77dbce",
+        "address_dec": b"b5122eb7ec62d1a659025b912585961ccc18d0ae",
+        "address_params": {
+            "prefix": MvrkAddrPrefixes.MV3,
+        },
+        "address": "mv3RCw1KLQZ1ULrYNJMcMKN9An4LNthEA9CT",
+    },
+    {
+        "pub_key": b"035476becd305460bb3332179ca2de027a9f4ec282f8996f685f16c41547fcb772",
+        "address_dec": b"563f6a609ef0926c543345faae4bb647b5959588",
+        "address_params": {
+            "prefix": MvrkAddrPrefixes.MV3,
+        },
+        "address": "mv3GZYzwUGVqJ7YQ5LP8snRBnHmcxk96xYDi",
+    },
+]
+
 # Tests for decoding with invalid strings
 TEST_VECT_DEC_INVALID = [
     # Invalid prefix
@@ -90,10 +133,14 @@ class MvrkAddrTests(AddrBaseTests):
     # Test encode key
     def test_encode_key(self):
         self._test_encode_key(MvrkAddrEncoder, Ed25519PublicKey, TEST_VECT)
+        self._test_encode_key(MvrkAddrEncoder, Secp256k1PublicKey, TEST_VECT_SECP256K1)
+        self._test_encode_key(MvrkAddrEncoder, Nist256p1PublicKey, TEST_VECT_NIST256P1)
 
     # Test decode address
     def test_decode_addr(self):
         self._test_decode_addr(MvrkAddrDecoder, TEST_VECT)
+        self._test_decode_addr(MvrkAddrDecoder, TEST_VECT_SECP256K1)
+        self._test_decode_addr(MvrkAddrDecoder, TEST_VECT_NIST256P1)
 
     # Test invalid decoding
     def test_invalid_dec(self):
@@ -113,6 +160,22 @@ class MvrkAddrTests(AddrBaseTests):
             },
             TEST_ED25519_ADDR_INVALID_KEY_TYPES,
             TEST_VECT_ED25519_PUB_KEY_INVALID
+        )
+        self._test_invalid_keys(
+            MvrkAddrEncoder,
+            {
+                "prefix": MvrkAddrPrefixes.MV2,
+            },
+            TEST_SECP256K1_ADDR_INVALID_KEY_TYPES,
+            TEST_VECT_SECP256K1_PUB_KEY_INVALID
+        )
+        self._test_invalid_keys(
+            MvrkAddrEncoder,
+            {
+                "prefix": MvrkAddrPrefixes.MV3,
+            },
+            TEST_NIST256P1_ADDR_INVALID_KEY_TYPES,
+            TEST_VECT_NIST256P1_PUB_KEY_INVALID
         )
 
     # Test invalid parameters

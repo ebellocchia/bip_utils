@@ -21,8 +21,19 @@
 # Imports
 from bip_utils import XtzAddr, XtzAddrDecoder, XtzAddrEncoder, XtzAddrPrefixes
 from tests.addr.test_addr_base import AddrBaseTests
-from tests.addr.test_addr_const import TEST_ED25519_ADDR_INVALID_KEY_TYPES
-from tests.ecc.test_ecc import TEST_VECT_ED25519_PUB_KEY_INVALID, Ed25519PublicKey
+from tests.addr.test_addr_const import (
+    TEST_ED25519_ADDR_INVALID_KEY_TYPES,
+    TEST_NIST256P1_ADDR_INVALID_KEY_TYPES,
+    TEST_SECP256K1_ADDR_INVALID_KEY_TYPES,
+)
+from tests.ecc.test_ecc import (
+    TEST_VECT_ED25519_PUB_KEY_INVALID,
+    TEST_VECT_NIST256P1_PUB_KEY_INVALID,
+    TEST_VECT_SECP256K1_PUB_KEY_INVALID,
+    Ed25519PublicKey,
+    Nist256p1PublicKey,
+    Secp256k1PublicKey,
+)
 
 
 # Some random public keys
@@ -69,6 +80,46 @@ TEST_VECT = [
     },
 ]
 
+# Public keys and addresses of Tezos main net bakers
+TEST_VECT_SECP256K1 = [
+    {
+        "pub_key": b"03df5c30211ca0f6a799fa326d26662ea798858c2cbf5468b6b447869310feccbb",
+        "address_dec": b"4b7c404fd4fbcf931cde0a8971caf76f53c8e5c0",
+        "address_params": {
+            "prefix": XtzAddrPrefixes.TZ2,
+        },
+        "address": "tz2FCNBrERXtaTtNX6iimR1UJ5JSDxvdHM93",
+    },
+    {
+        "pub_key": b"0355a899ea82c80e4e378d50f6cf71689d8c6cc3977e95a5bf3a69036b5781ddde",
+        "address_dec": b"21bb8156a8d032ccf28ab94fe18fe9408196b190",
+        "address_params": {
+            "prefix": XtzAddrPrefixes.TZ2,
+        },
+        "address": "tz2BPbakwgRGwtnjdouvCiQFBdKeSiiYL9E5",
+    },
+]
+
+# Public keys and addresses of Tezos main net bakers
+TEST_VECT_NIST256P1 = [
+    {
+        "pub_key": b"02de449ce8ebe181fa51fc76e723bdd315500bb2bd429fcc8da60a714fb0bc44e4",
+        "address_dec": b"a37912bedda9f9ebd9073feeb242ef71fbf496b8",
+        "address_params": {
+            "prefix": XtzAddrPrefixes.TZ3,
+        },
+        "address": "tz3bEQoFCZEEfZMskefZ8q8e4eiHH1pssRax",
+    },
+    {
+        "pub_key": b"03650884b5454f55b064e9a21f315b91f37ef769ff51fcd0d2d12a86206a7eab55",
+        "address_dec": b"c30b0820b85c78bff5bbbc2ffdfd6e6450b693b4",
+        "address_params": {
+            "prefix": XtzAddrPrefixes.TZ3,
+        },
+        "address": "tz3e7LbZvUtoXhpUD1yb6wuFodZpfYRb9nWJ",
+    },
+]
+
 # Tests for decoding with invalid strings
 TEST_VECT_DEC_INVALID = [
     # Invalid prefix
@@ -90,10 +141,14 @@ class XtzAddrTests(AddrBaseTests):
     # Test encode key
     def test_encode_key(self):
         self._test_encode_key(XtzAddrEncoder, Ed25519PublicKey, TEST_VECT)
+        self._test_encode_key(XtzAddrEncoder, Secp256k1PublicKey, TEST_VECT_SECP256K1)
+        self._test_encode_key(XtzAddrEncoder, Nist256p1PublicKey, TEST_VECT_NIST256P1)
 
     # Test decode address
     def test_decode_addr(self):
         self._test_decode_addr(XtzAddrDecoder, TEST_VECT)
+        self._test_decode_addr(XtzAddrDecoder, TEST_VECT_SECP256K1)
+        self._test_decode_addr(XtzAddrDecoder, TEST_VECT_NIST256P1)
 
     # Test invalid decoding
     def test_invalid_dec(self):
@@ -113,6 +168,22 @@ class XtzAddrTests(AddrBaseTests):
             },
             TEST_ED25519_ADDR_INVALID_KEY_TYPES,
             TEST_VECT_ED25519_PUB_KEY_INVALID
+        )
+        self._test_invalid_keys(
+            XtzAddrEncoder,
+            {
+                "prefix": XtzAddrPrefixes.TZ2,
+            },
+            TEST_SECP256K1_ADDR_INVALID_KEY_TYPES,
+            TEST_VECT_SECP256K1_PUB_KEY_INVALID
+        )
+        self._test_invalid_keys(
+            XtzAddrEncoder,
+            {
+                "prefix": XtzAddrPrefixes.TZ3,
+            },
+            TEST_NIST256P1_ADDR_INVALID_KEY_TYPES,
+            TEST_VECT_NIST256P1_PUB_KEY_INVALID
         )
 
     # Test invalid parameters
