@@ -20,10 +20,9 @@
 
 
 # Imports
+import time
 from abc import ABC, abstractmethod
 from typing import List
-
-from codetiming import Timer
 
 
 # Benchmark tests base class
@@ -49,16 +48,14 @@ class BenchmarkTestsBase(ABC):
                  seed_bytes: bytes) -> None:
         self.m_test_elapsed_times = []
 
-        for t in range(0, self.m_test_num):
-            # Start timer
-            tmr = Timer(name=type(self).__name__, text="{name} - Elapsed time: {milliseconds:.0f}ms")
-            tmr.start()
-
-            # Run tests
+        for _ in range(0, self.m_test_num):
+            # Run test
+            start_time = time.perf_counter()
             self._RunTest(seed_bytes)
+            elapsed_time = time.perf_counter() - start_time
 
-            # Stop timer
-            self.m_test_elapsed_times.append(tmr.stop())
+            self.m_test_elapsed_times.append(elapsed_time)
+            print(f"{type(self).__name__} - Elapsed time: {1000.0 * elapsed_time:.0f}ms")
 
     # Get elapsed times
     def GetElapsedTimes(self) -> List[float]:

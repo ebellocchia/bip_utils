@@ -10,16 +10,15 @@ So, for me the purpose of this benchmark is only to have an idea of performance 
 
 # Running the benchmark
 
-First of all, install the requirements from the `requirements.txt` file in this folder:
-
-    pip install -r requirements.txt
-
-And *bip_utils* itself.\
-Then, set the benchmark variables by editing the *TestsConf* class at the beginning of *benchmark.py* and run the file from this folder:
+The benchmark only needs the *bip_utils* dependencies. To run it from this folder:
 
     python ./benchmark.py
 
-You probably just want to modify the *BENCHMARK_TEST_TYPE* variable, which can assume one of the following values:
+It always uses the code of the repository, even if another version of *bip_utils* is installed.
+
+All the elliptic curves are tested by default and the average times are printed at the end.\
+The configuration can be changed by editing the *TestsConf* class at the beginning of *benchmark.py*.
+In particular, the *TEST_TYPES* variable allows to run only some of the tests. It's a list of the following values:
 
 |Type|Description|
 |---|---|

@@ -20,9 +20,17 @@
 
 
 # Imports
+import sys
 from enum import Enum, auto, unique
-from typing import Dict, Type
+from pathlib import Path
+from typing import Dict, List, Type
 
+
+# Use the code of the repository even if the package is installed
+# The first path is the one of this folder, which shall be kept because of the "tests" package
+sys.path.insert(1, str(Path(__file__).resolve().parent.parent))
+
+import bip_utils
 from bip_utils import Bip39SeedGenerator
 from tests import (
     BenchmarkTestsBase, Ed25519Blake2bTests, Ed25519KholawTests, Ed25519Tests, MoneroTests, Nist256p1Tests,
@@ -59,9 +67,10 @@ class TestsConsts:
 # Tests configuration
 class TestsConf:
     TEST_NUM: int = 5
-    TEST_ITR_NUM: int = 3000
+    TEST_ITR_NUM: int = 1000
     TEST_CACHE_NUM: int = 50
-    TEST_TYPE: TestTypes = TestTypes.SECP256K1
+    # All by default, otherwise only the specified ones (e.g. [TestTypes.SECP256K1, TestTypes.MONERO])
+    TEST_TYPES: List[TestTypes] = list(TestTypes)
 
 
 # Main function
@@ -69,7 +78,8 @@ def main() -> None:
     # Print info
     print("\nBenchmark started!")
     print("Configuration:")
-    print(f"  - Test type: {TestsConf.TEST_TYPE}")
+    print(f"  - Package: {bip_utils.__version__} ({Path(bip_utils.__file__).parent})")
+    print(f"  - Test types: {', '.join(test_type.name for test_type in TestsConf.TEST_TYPES)}")
     print(f"  - Number of tests: {TestsConf.TEST_NUM}")
     print(f"  - Number of iterations for each test: {TestsConf.TEST_ITR_NUM}")
     print(f"  - Number of iterations for caching: {TestsConf.TEST_CACHE_NUM}\n")
@@ -79,18 +89,22 @@ def main() -> None:
                "abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon art"
     seed_bytes = Bip39SeedGenerator(mnemonic).Generate()
 
-    # Get tests class type
-    tests_cls = TestsConsts.TEST_TYPE_TO_CLASS_TYPE[TestsConf.TEST_TYPE]
-
     # Run tests
-    tests = tests_cls(TestsConf.TEST_NUM,
-                      TestsConf.TEST_ITR_NUM,
-                      TestsConf.TEST_CACHE_NUM)
-    tests.RunTests(seed_bytes)
+    avg_times: Dict[TestTypes, float] = {}
+    for test_type in TestsConf.TEST_TYPES:
+        tests_cls = TestsConsts.TEST_TYPE_TO_CLASS_TYPE[test_type]
+        tests = tests_cls(TestsConf.TEST_NUM,
+                          TestsConf.TEST_ITR_NUM,
+                          TestsConf.TEST_CACHE_NUM)
+        tests.RunTests(seed_bytes)
+        avg_times[test_type] = tests.GetAverageTime()
 
-    # Print average time
+    # Print average times
     print("\nBenchmark completed.")
-    print(f"Average time: {tests.GetAverageTime():.0f}ms\n")
+    print("Average times:")
+    for test_type, avg_time in avg_times.items():
+        print(f"  - {test_type.name:<15}: {avg_time:5.0f}ms ({1000.0 * avg_time / TestsConf.TEST_ITR_NUM:.0f}us for each iteration)")
+    print("")
 
 
 # Execute main
