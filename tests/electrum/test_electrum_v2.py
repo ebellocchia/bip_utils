@@ -23,6 +23,8 @@ import binascii
 import unittest
 
 from bip_utils import (
+    Bip32KeyIndex,
+    Bip32PathError,
     Bip32PrivateKey,
     Bip32PublicKey,
     Bip32Slip10Ed25519,
@@ -163,6 +165,23 @@ class ElectrumV2Tests(unittest.TestCase):
             # Test both FromSeed and direct construction
             self.__test_wallet(test["class"].FromSeed(seed_bytes), test)
             self.__test_wallet(test["class"](Bip32Slip10Secp256k1.FromSeed(seed_bytes)), test)
+
+    # Test indexes as Bip32KeyIndex objects
+    def test_key_index(self):
+        for test in TEST_VECT:
+            electrum_v2 = test["class"].FromSeed(binascii.unhexlify(test["seed"]))
+            for i, test_addr in enumerate(test["addresses"]):
+                idxs = (Bip32KeyIndex(0), Bip32KeyIndex(i))
+                self.assertEqual(test_addr["address"], electrum_v2.GetAddress(*idxs))
+                self.assertEqual(test_addr["priv_key"], self.__priv_to_wif(electrum_v2.GetPrivateKey(*idxs)))
+                self.assertEqual(electrum_v2.GetPublicKey(0, i).ToExtended(), electrum_v2.GetPublicKey(*idxs).ToExtended())
+
+    # Test invalid indexes
+    def test_invalid_index(self):
+        for electrum_v2 in (ElectrumV2Standard.FromSeed(TEST_SEED), ElectrumV2Segwit.FromSeed(TEST_SEED)):
+            for idx in (-1, 1 << 32):
+                self.assertRaises(Bip32PathError, electrum_v2.GetAddress, 0, idx)
+                self.assertRaises(Bip32PathError, electrum_v2.GetPrivateKey, idx, 0)
 
     # Test invalid parameters
     def test_invalid_params(self):

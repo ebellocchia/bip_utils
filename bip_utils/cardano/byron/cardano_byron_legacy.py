@@ -243,15 +243,21 @@ class CardanoByronLegacy:
 
     @staticmethod
     def __GetDerivationPath(first_idx: Union[int, Bip32KeyIndex],
-                            second_idx: Union[int, Bip32KeyIndex]) -> str:
+                            second_idx: Union[int, Bip32KeyIndex]) -> Bip32Path:
         """
-        Get the derivation path from the specified indexes.
+        Get the derivation path from the specified indexes, hardening them if needed.
 
         Args:
             first_idx (int or Bip32KeyIndex object) : First index
             second_idx (int or Bip32KeyIndex object): Second index
 
         Returns:
-            str: Derivation path
+            Bip32Path object: Derivation path
+
+        Raises:
+            Bip32PathError: If the path indexes are not valid
         """
-        return f"m/{first_idx}'/{second_idx}'"
+        return Bip32Path([
+            Bip32KeyIndex.HardenIndex(int(first_idx)),
+            Bip32KeyIndex.HardenIndex(int(second_idx)),
+        ])

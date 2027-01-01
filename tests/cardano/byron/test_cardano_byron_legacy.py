@@ -22,7 +22,15 @@
 import binascii
 import unittest
 
-from bip_utils import Bip32PrivateKey, Bip32PublicKey, Bip32Slip10Ed25519, CardanoByronLegacy, CardanoByronLegacyBip32
+from bip_utils import (
+    Bip32KeyIndex,
+    Bip32PathError,
+    Bip32PrivateKey,
+    Bip32PublicKey,
+    Bip32Slip10Ed25519,
+    CardanoByronLegacy,
+    CardanoByronLegacyBip32,
+)
 from bip_utils.cardano.bip32.cardano_byron_legacy_mst_key_generator import CardanoByronLegacyMstKeyGeneratorConst
 
 
@@ -118,6 +126,25 @@ class CardanoByronLegacyTests(unittest.TestCase):
             # Test both FromSeed and direct construction
             self.__test_wallet(CardanoByronLegacy.FromSeed(seed_bytes), test)
             self.__test_wallet(CardanoByronLegacy(CardanoByronLegacyBip32.FromSeed(seed_bytes)), test)
+
+    # Test indexes as Bip32KeyIndex objects and already hardened
+    def test_key_index(self):
+        for test in TEST_VECT:
+            byron_legacy = CardanoByronLegacy.FromSeed(binascii.unhexlify(test["seed"]))
+            for i, test_addr in enumerate(test["addresses"]):
+                for idxs in ((Bip32KeyIndex(0), Bip32KeyIndex(i)),
+                             (Bip32KeyIndex(0).Harden(), Bip32KeyIndex(i).Harden()),
+                             (Bip32KeyIndex.HardenIndex(0), Bip32KeyIndex.HardenIndex(i))):
+                    self.assertEqual(test_addr["address"], byron_legacy.GetAddress(*idxs))
+                    self.assertEqual(test_addr["priv_key"], byron_legacy.GetPrivateKey(*idxs).Raw().ToHex())
+                    self.assertEqual(byron_legacy.GetPublicKey(0, i).ToExtended(), byron_legacy.GetPublicKey(*idxs).ToExtended())
+
+    # Test invalid indexes
+    def test_invalid_index(self):
+        byron_legacy = CardanoByronLegacy.FromSeed(TEST_SEED_1)
+        for idx in (-1, 1 << 32):
+            self.assertRaises(Bip32PathError, byron_legacy.GetAddress, 0, idx)
+            self.assertRaises(Bip32PathError, byron_legacy.GetPrivateKey, idx, 0)
 
     # Test invalid HD path decryption
     def test_invalid_hd_path_decrypt(self):

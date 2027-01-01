@@ -101,6 +101,7 @@ class Bip32KeyDataTests(unittest.TestCase):
         self.assertTrue(Bip32Depth(1) == 1)
         self.assertTrue(Bip32KeyIndex(1) == Bip32KeyIndex(1))
         self.assertTrue(Bip32KeyIndex(1) == 1)
+        self.assertEqual({1: True}, {Bip32KeyIndex(1): True, 1: True})
 
     # Test invalid parameters
     def test_invalid_parameters(self):

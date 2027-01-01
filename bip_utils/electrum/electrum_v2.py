@@ -29,7 +29,14 @@ from typing import Union
 from typing_extensions import override
 
 from bip_utils.addr import P2PKHAddr, P2WPKHAddr
-from bip_utils.bip.bip32 import Bip32Base, Bip32KeyIndex, Bip32PrivateKey, Bip32PublicKey, Bip32Slip10Secp256k1
+from bip_utils.bip.bip32 import (
+    Bip32Base,
+    Bip32KeyIndex,
+    Bip32Path,
+    Bip32PrivateKey,
+    Bip32PublicKey,
+    Bip32Slip10Secp256k1,
+)
 from bip_utils.coin_conf import CoinsConf
 from bip_utils.utils.misc import cached_method
 
@@ -255,7 +262,7 @@ class ElectrumV2Standard(ElectrumV2Base):
             Bip32KeyError: If the derivation results in an invalid key
             Bip32PathError: If the path indexes are not valid
         """
-        return self.m_bip32_obj.DerivePath(f"m/{change_idx}/{addr_idx}")
+        return self.m_bip32_obj.DerivePath(Bip32Path([int(change_idx), int(addr_idx)]))
 
 
 class ElectrumV2Segwit(ElectrumV2Base):
@@ -361,4 +368,4 @@ class ElectrumV2Segwit(ElectrumV2Base):
             Bip32KeyError: If the derivation results in an invalid key
             Bip32PathError: If the path indexes are not valid
         """
-        return self.m_bip32_acc.DerivePath(f"{change_idx}/{addr_idx}")
+        return self.m_bip32_acc.DerivePath(Bip32Path([int(change_idx), int(addr_idx)], is_absolute=False))

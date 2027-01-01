@@ -431,6 +431,15 @@ class Bip32KeyIndex:
             return self.m_idx == other
         return self.m_idx == other.m_idx
 
+    def __hash__(self) -> int:
+        """
+        Get the hash, which is the same of the key index as integer since they are equal.
+
+        Returns:
+            int: Hash
+        """
+        return hash(self.m_idx)
+
 
 class Bip32KeyData:
     """
