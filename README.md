@@ -75,6 +75,7 @@ Supported BIP coins:
 - Bitcoin Cash (and related test net)
 - Bitcoin Cash Simple Ledger Protocol (and related test net)
 - BitcoinSV (and related test net)
+- BitVault
 - Cardano (Byron-Legacy, Byron-Icarus and Shelley)
 - Celestia
 - Celo
