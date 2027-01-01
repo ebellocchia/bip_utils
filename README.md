@@ -41,7 +41,7 @@ Other implemented functionalities:
 - Encode/Decode addresses for all the supported coins
 - Encode/Decode [WIF](https://en.bitcoin.it/wiki/Wallet_import_format)
 - Encode/Decode Nostr keys in *npub*/*nsec* format as defined by [NIP-19](https://github.com/nostr-protocol/nips/blob/master/19.md)
-- Encode/Decode [base58](https://en.bitcoin.it/wiki/Base58Check_encoding#Background) and [base58 monero](https://monerodocs.org/cryptography/base58)
+- Encode/Decode [base58](https://en.bitcoin.it/wiki/Base58Check_encoding#Background) and [base58 monero](https://docs.getmonero.org/cryptography/base58/)
 - Encode/Decode [ss58](https://github.com/paritytech/substrate/wiki/External-Address-Format-(SS58))
 - Encode/Decode [bech32](https://github.com/bitcoin/bips/blob/master/bip-0173.mediawiki) and [bech32m](https://github.com/bitcoin/bips/blob/master/bip-0350.mediawiki)
 - Encode/Decode [Bitcoin Cash bech32](https://github.com/bitcoincashorg/bitcoincash.org/blob/master/spec/cashaddr.md)
@@ -161,8 +161,6 @@ Clearly, for those coins that support Smart Contracts (e.g. Ethereum, Tron, ...)
 The package can be simply installed via *pip*:
 
     pip install bip_utils
-
-**NOTE:** if you have problems building the *ed25519_blake2b* library (it usually happens on Windows), you can try one of the prebuilt wheels [here](https://github.com/ebellocchia/bip_utils/tree/master/libs_wheels).
 
 ## Test and Coverage
 
