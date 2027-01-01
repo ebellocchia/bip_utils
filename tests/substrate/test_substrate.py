@@ -36,6 +36,8 @@ from bip_utils import (
 from bip_utils.substrate.conf import SubstrateCoinConf
 from bip_utils.substrate.substrate import SubstrateConst
 from tests.ecc.test_ecc import (
+    TEST_SECP256K1_PRIV_KEY,
+    TEST_SECP256K1_PUB_KEY,
     TEST_SR25519_PRIV_KEY,
     TEST_SR25519_PUB_KEY,
     TEST_VECT_SR25519_PRIV_KEY_INVALID,
@@ -624,6 +626,15 @@ class SubstrateTests(unittest.TestCase):
             self.assertRaises(SubstrateKeyError, Substrate.FromPublicKey, binascii.unhexlify(test), SubstrateCoins.POLKADOT)
         for test in TEST_VECT_SR25519_PRIV_KEY_INVALID:
             self.assertRaises(SubstrateKeyError, Substrate.FromPrivateKey, binascii.unhexlify(test), SubstrateCoins.POLKADOT)
+
+        # Missing keys
+        self.assertRaises(SubstrateKeyError, Substrate.FromPublicKey, None, SubstrateCoins.POLKADOT)
+        self.assertRaises(SubstrateKeyError, Substrate.FromPrivateKey, None, SubstrateCoins.POLKADOT)
+        # Keys of a wrong type
+        self.assertRaises(TypeError, Substrate.FromPublicKey, TEST_SR25519_PUB_KEY.RawCompressed().ToHex(), SubstrateCoins.POLKADOT)
+        self.assertRaises(TypeError, Substrate.FromPublicKey, TEST_SECP256K1_PUB_KEY, SubstrateCoins.POLKADOT)
+        self.assertRaises(TypeError, Substrate.FromPrivateKey, TEST_SR25519_PRIV_KEY.Raw().ToHex(), SubstrateCoins.POLKADOT)
+        self.assertRaises(TypeError, Substrate.FromPrivateKey, TEST_SECP256K1_PRIV_KEY, SubstrateCoins.POLKADOT)
 
     # Test from private key
     def __test_from_private_key(self, test, priv_key):

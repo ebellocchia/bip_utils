@@ -126,7 +126,7 @@ class Substrate:
             Substrate object: Substrate object
 
         Raises:
-            TypeError: If coin_type is not of SubstrateCoins enum
+            TypeError: If coin_type is not of SubstrateCoins enum or the key is not of the correct type
             SubstrateKeyError: If the key is not valid
         """
         return cls(priv_key=priv_key,
@@ -149,7 +149,7 @@ class Substrate:
             Substrate object: Substrate object
 
         Raises:
-            TypeError: If coin_type is not of SubstrateCoins enum
+            TypeError: If coin_type is not of SubstrateCoins enum or the key is not of the correct type
             SubstrateKeyError: If the key is not valid
         """
         if not isinstance(coin_type, SubstrateCoins):
@@ -179,7 +179,8 @@ class Substrate:
             coin_conf (SubstrateCoinConf object): SubstrateCoinConf object
 
         Raises:
-            SubstrateKeyError: If one of the key is not valid
+            SubstrateKeyError: If one of the key is not valid or both are None
+            TypeError: If one of the key is not of the correct type
         """
 
         # Private key object
@@ -193,7 +194,8 @@ class Substrate:
                               else self.m_priv_key.PublicKey())
         # Public-only object
         else:
-            assert isinstance(pub_key, (bytes, IPublicKey)), "Public key shall be specified for public-only objects"
+            if pub_key is None:
+                raise SubstrateKeyError("Either the private or the public key shall be specified")
 
             self.m_priv_key = None
             self.m_pub_key = SubstratePublicKey.FromBytesOrKeyObject(pub_key, coin_conf)
