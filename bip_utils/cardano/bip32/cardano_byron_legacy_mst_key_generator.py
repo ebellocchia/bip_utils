@@ -23,7 +23,7 @@ Module for Cardano Byron legacy master key generation.
 
 References:
     https://input-output-hk.github.io/cardano-wallet/concepts/master-key-generation
-    https://cips.cardano.org/cips/cip3/byron.md
+    https://github.com/cardano-foundation/CIPs/blob/master/CIP-0003/Byron.md
 """
 
 # Imports
