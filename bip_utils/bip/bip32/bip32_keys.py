@@ -24,7 +24,6 @@
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
-from functools import lru_cache
 from typing import Union
 
 from typing_extensions import override
@@ -35,7 +34,7 @@ from bip_utils.bip.bip32.bip32_key_net_ver import Bip32KeyNetVersions
 from bip_utils.bip.bip32.bip32_key_ser import Bip32PrivateKeySerializer, Bip32PublicKeySerializer
 from bip_utils.ecc import EllipticCurve, EllipticCurveGetter, EllipticCurveTypes, IPoint, IPrivateKey, IPublicKey
 from bip_utils.utils.crypto import Hash160
-from bip_utils.utils.misc import DataBytes
+from bip_utils.utils.misc import DataBytes, cached_method
 
 
 class _Bip32KeyBase(ABC):
@@ -219,7 +218,7 @@ class Bip32PublicKey(_Bip32KeyBase):
         """
         return self.m_pub_key
 
-    @lru_cache()
+    @cached_method
     def RawCompressed(self) -> DataBytes:
         """
         Return raw compressed public key.
@@ -229,7 +228,7 @@ class Bip32PublicKey(_Bip32KeyBase):
         """
         return self.m_pub_key.RawCompressed()
 
-    @lru_cache()
+    @cached_method
     def RawUncompressed(self) -> DataBytes:
         """
         Return raw uncompressed public key.
@@ -248,7 +247,7 @@ class Bip32PublicKey(_Bip32KeyBase):
         """
         return self.m_pub_key.Point()
 
-    @lru_cache()
+    @cached_method
     def FingerPrint(self) -> Bip32FingerPrint:
         """
         Get key fingerprint.
@@ -258,7 +257,7 @@ class Bip32PublicKey(_Bip32KeyBase):
         """
         return Bip32FingerPrint(self.KeyIdentifier())
 
-    @lru_cache()
+    @cached_method
     def KeyIdentifier(self) -> bytes:
         """
         Get key identifier.
@@ -269,7 +268,7 @@ class Bip32PublicKey(_Bip32KeyBase):
         return Hash160.QuickDigest(self.m_pub_key.RawCompressed().ToBytes())
 
     @override
-    @lru_cache()
+    @cached_method
     def ToExtended(self) -> str:
         """
         Return key in serialized extended format.
@@ -403,7 +402,7 @@ class Bip32PrivateKey(_Bip32KeyBase):
         """
         return self.m_priv_key
 
-    @lru_cache()
+    @cached_method
     def Raw(self) -> DataBytes:
         """
         Return raw private key.
@@ -413,7 +412,7 @@ class Bip32PrivateKey(_Bip32KeyBase):
         """
         return self.m_priv_key.Raw()
 
-    @lru_cache()
+    @cached_method
     def PublicKey(self) -> Bip32PublicKey:
         """
         Get the public key correspondent to the private one.
@@ -426,7 +425,7 @@ class Bip32PrivateKey(_Bip32KeyBase):
                               self.m_key_net_ver)
 
     @override
-    @lru_cache()
+    @cached_method
     def ToExtended(self) -> str:
         """
         Return key in serialized extended format.

@@ -23,14 +23,13 @@
 # Imports
 from __future__ import annotations
 
-from functools import lru_cache
 from typing import Union
 
 from bip_utils.addr import SubstrateSr25519AddrEncoder
 from bip_utils.ecc import IPrivateKey, IPublicKey, Sr25519PrivateKey, Sr25519PublicKey
 from bip_utils.substrate.conf import SubstrateCoinConf
 from bip_utils.substrate.substrate_ex import SubstrateKeyError
-from bip_utils.utils.misc import DataBytes
+from bip_utils.utils.misc import DataBytes, cached_method
 
 
 class SubstratePublicKey:
@@ -105,7 +104,6 @@ class SubstratePublicKey:
         """
         return self.m_pub_key
 
-    @lru_cache()
     def RawCompressed(self) -> DataBytes:
         """
         Return raw compressed public key.
@@ -115,7 +113,6 @@ class SubstratePublicKey:
         """
         return self.m_pub_key.RawCompressed()
 
-    @lru_cache()
     def RawUncompressed(self) -> DataBytes:
         """
         Return raw uncompressed public key.
@@ -125,7 +122,7 @@ class SubstratePublicKey:
         """
         return self.m_pub_key.RawUncompressed()
 
-    @lru_cache()
+    @cached_method
     def ToAddress(self) -> str:
         """
         Return the address correspondent to the public key.
@@ -228,7 +225,6 @@ class SubstratePrivateKey:
         """
         return self.m_priv_key
 
-    @lru_cache()
     def Raw(self) -> DataBytes:
         """
         Return raw private key.
@@ -238,7 +234,7 @@ class SubstratePrivateKey:
         """
         return self.m_priv_key.Raw()
 
-    @lru_cache()
+    @cached_method
     def PublicKey(self) -> SubstratePublicKey:
         """
         Get the public key correspondent to the private one.

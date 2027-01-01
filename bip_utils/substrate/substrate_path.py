@@ -24,7 +24,6 @@
 from __future__ import annotations
 
 import re
-from functools import lru_cache
 from typing import Dict, Iterator, List, Optional, Sequence, Type, Union
 
 from bip_utils.substrate.scale import (
@@ -39,6 +38,7 @@ from bip_utils.substrate.scale import (
 )
 from bip_utils.substrate.substrate_ex import SubstratePathError
 from bip_utils.utils.crypto import Blake2b256
+from bip_utils.utils.misc import cached_method
 
 
 class SubstratePathConst:
@@ -109,7 +109,7 @@ class SubstratePathElem:
         """
         return not self.IsHard()
 
-    @lru_cache()
+    @cached_method
     def ChainCode(self) -> bytes:
         """
         Return the chain code.

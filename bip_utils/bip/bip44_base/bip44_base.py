@@ -26,7 +26,6 @@ from __future__ import annotations
 
 from abc import ABC, abstractmethod
 from enum import IntEnum, unique
-from functools import lru_cache
 from typing import Union
 
 from bip_utils.bip.bip32 import Bip32Base, Bip32KeyData, Bip32KeyIndex
@@ -34,6 +33,7 @@ from bip_utils.bip.bip44_base.bip44_base_ex import Bip44DepthError
 from bip_utils.bip.bip44_base.bip44_keys import Bip44PrivateKey, Bip44PublicKey
 from bip_utils.bip.conf.common import BipCoinConf, BipCoins
 from bip_utils.ecc import IPrivateKey, IPublicKey
+from bip_utils.utils.misc import cached_method
 
 
 @unique
@@ -206,7 +206,7 @@ class Bip44Base(ABC):
         self.m_bip32_obj = bip32_obj
         self.m_coin_conf = coin_conf
 
-    @lru_cache()
+    @cached_method
     def PublicKey(self) -> Bip44PublicKey:
         """
         Return the public key.
@@ -217,7 +217,7 @@ class Bip44Base(ABC):
         return Bip44PublicKey(self.m_bip32_obj.PublicKey(),
                               self.m_coin_conf)
 
-    @lru_cache()
+    @cached_method
     def PrivateKey(self) -> Bip44PrivateKey:
         """
         Return the private key.

@@ -23,12 +23,11 @@
 # Imports
 from __future__ import annotations
 
-from functools import lru_cache
 from typing import Union
 
 from bip_utils.ecc import Ed25519MoneroPrivateKey, Ed25519MoneroPublicKey, IPoint, IPrivateKey, IPublicKey
 from bip_utils.monero.monero_ex import MoneroKeyError
-from bip_utils.utils.misc import DataBytes
+from bip_utils.utils.misc import DataBytes, cached_method
 
 
 class MoneroPublicKey:
@@ -114,7 +113,6 @@ class MoneroPublicKey:
         """
         return self.m_pub_key
 
-    @lru_cache()
     def RawCompressed(self) -> DataBytes:
         """
         Return raw compressed public key.
@@ -124,7 +122,6 @@ class MoneroPublicKey:
         """
         return self.m_pub_key.RawCompressed()
 
-    @lru_cache()
     def RawUncompressed(self) -> DataBytes:
         """
         Return raw uncompressed public key.
@@ -236,7 +233,6 @@ class MoneroPrivateKey:
         """
         return self.m_priv_key
 
-    @lru_cache()
     def Raw(self) -> DataBytes:
         """
         Return raw private key.
@@ -246,7 +242,7 @@ class MoneroPrivateKey:
         """
         return self.m_priv_key.Raw()
 
-    @lru_cache()
+    @cached_method
     def PublicKey(self) -> MoneroPublicKey:
         """
         Get the public key correspondent to the private one.

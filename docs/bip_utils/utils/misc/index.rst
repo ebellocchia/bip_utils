@@ -11,4 +11,5 @@ misc
    cbor_indefinite_len_array
    data_bytes
    integer
+   method_cache
    string

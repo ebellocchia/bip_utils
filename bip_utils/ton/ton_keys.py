@@ -23,13 +23,12 @@
 # Imports
 from __future__ import annotations
 
-from functools import lru_cache
 from typing import Union
 
 from bip_utils.ecc import IPrivateKey, IPublicKey
 from bip_utils.ecc.ed25519.ed25519_keys import Ed25519PrivateKey, Ed25519PublicKey
 from bip_utils.ton.ton_ex import TonKeyError
-from bip_utils.utils.misc import DataBytes
+from bip_utils.utils.misc import DataBytes, cached_method
 
 
 class TonPublicKey:
@@ -98,7 +97,6 @@ class TonPublicKey:
         """
         return self.m_pub_key
 
-    @lru_cache()
     def RawCompressed(self) -> DataBytes:
         """
         Return raw compressed public key.
@@ -108,7 +106,6 @@ class TonPublicKey:
         """
         return self.m_pub_key.RawCompressed()
 
-    @lru_cache()
     def RawUncompressed(self) -> DataBytes:
         """
         Return raw uncompressed public key.
@@ -201,7 +198,6 @@ class TonPrivateKey:
         """
         return self.m_priv_key
 
-    @lru_cache()
     def Raw(self) -> DataBytes:
         """
         Return raw private key.
@@ -211,7 +207,7 @@ class TonPrivateKey:
         """
         return self.m_priv_key.Raw()
 
-    @lru_cache()
+    @cached_method
     def PublicKey(self) -> TonPublicKey:
         """
         Get the public key correspondent to the private one.
