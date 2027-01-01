@@ -22,7 +22,7 @@
 Module for Cardano Icarus master key generation.
 
 References:
-    https://input-output-hk.github.io/cardano-wallet/concepts/master-key-generation
+    https://cardano-foundation.github.io/cardano-wallet/concepts/master-key-generation
     https://github.com/cardano-foundation/CIPs/blob/master/CIP-0003/Icarus.md
 """
 
