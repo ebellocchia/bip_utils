@@ -88,7 +88,6 @@ class MoneroMnemonicDecoder(MnemonicDecoderBase):
 
         # Detect language if it was not specified at construction
         words_list, lang = self._FindLanguage(mnemonic_obj)
-        assert isinstance(lang, MoneroLanguages)
 
         # Get words
         words = mnemonic_obj.ToList()
