@@ -1,0 +1,2 @@
+from bip_utils.tezos.bip32.tezos_taquito_bip32_nist256p1 import TezosTaquitoBip32Nist256p1
+from bip_utils.tezos.bip32.tezos_taquito_bip32_secp256k1 import TezosTaquitoBip32Secp256k1

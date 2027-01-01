@@ -127,7 +127,8 @@ The address is the public key in *npub* format and the private key can be encode
 - `Bip44Coins.TEZOS` and `Bip44Coins.MAVRYK` use the ed25519 curve, so they generate *tz1*/*mv1* addresses.
 To generate *tz2*/*mv2* and *tz3*/*mv3* addresses, derive the keys with `Bip32Slip10Secp256k1` and `Bip32Slip10Nist256p1` and encode them with `XtzAddrEncoder`/`MvrkAddrEncoder`.\
   Please note that the [Taquito](https://github.com/ecadlabs/taquito) library, and so the wallets using it to derive these keys (e.g. Umami), doesn't follow BIP-0032 when a private key in the derivation path starts with a zero byte.
-Therefore, *tz2*/*mv2* and *tz3*/*mv3* addresses derived from a mnemonic can be different from those wallets (about 1.5% of the cases with the path `m/44'/1729'/0'/0'`). *tz1*/*mv1* addresses are not affected.
+Therefore, *tz2*/*mv2* and *tz3*/*mv3* addresses derived from a mnemonic can be different from those wallets (about 1.5% of the cases with the path `m/44'/1729'/0'/0'`). *tz1*/*mv1* addresses are not affected.\
+  To get the same addresses of those wallets, use `TezosTaquitoBip32Secp256k1` and `TezosTaquitoBip32Nist256p1` instead (see [Tezos](https://github.com/ebellocchia/bip_utils/tree/master/readme/tezos.md)).
 
 #### BIP-0049
 

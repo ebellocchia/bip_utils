@@ -431,6 +431,9 @@ from bip_utils.substrate.scale import (
     SubstrateScaleU256Encoder,
 )
 
+# Tezos
+from bip_utils.tezos.bip32 import TezosTaquitoBip32Nist256p1, TezosTaquitoBip32Secp256k1
+
 # TON
 from bip_utils.ton import (
     Ton,

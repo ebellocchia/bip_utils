@@ -32,6 +32,7 @@ This package allows generating mnemonics, seeds, private/public keys and address
 - Mnemonic and seed generation for Algorand (Algorand 25-word mnemonic)
 - Mnemonic and seed generation like Electrum wallet (v1 and v2)
 - Keys derivation like Electrum wallet (v1 and v2)
+- Keys derivation for Tezos *tz2*/*tz3* addresses like the Taquito library
 - Generation of keys from a passphrase chosen by the user ("brainwallet")
 
 Other implemented functionalities:
@@ -201,6 +202,7 @@ To run code analysis:
 - [Electrum](https://github.com/ebellocchia/bip_utils/blob/master/readme/electrum.md)
 - [Monero](https://github.com/ebellocchia/bip_utils/blob/master/readme/monero.md)
 - [Substrate](https://github.com/ebellocchia/bip_utils/blob/master/readme/substrate.md)
+- [Tezos](https://github.com/ebellocchia/bip_utils/blob/master/readme/tezos.md)
 - [Ton](https://github.com/ebellocchia/bip_utils/blob/master/readme/ton.md)
 - [Utility libraries](https://github.com/ebellocchia/bip_utils/blob/master/readme/utility_libs.md)
 

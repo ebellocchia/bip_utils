@@ -95,7 +95,7 @@ class Bip32Slip10EcdsaDerivator(IBip32KeyDerivator):
         # Data for HMAC
         if index.IsHardened():
             data_bytes = (Bip32Slip10DerivatorConst.PRIV_KEY_PREFIX
-                          + priv_key_bytes
+                          + cls._SerializePrivateKey(priv_key_bytes)
                           + index.ToBytes())
         else:
             data_bytes = pub_key.RawCompressed().ToBytes() + index.ToBytes()
@@ -168,6 +168,20 @@ class Bip32Slip10EcdsaDerivator(IBip32KeyDerivator):
             data_bytes = cls.__RetryData(ir_bytes, index)
 
         return new_pub_key_point, ir_bytes
+
+    @staticmethod
+    def _SerializePrivateKey(priv_key_bytes: bytes) -> bytes:
+        """
+        Serialize the private key for hardened derivation.
+        It can be overridden by child classes that serialize it differently.
+
+        Args:
+            priv_key_bytes (bytes): Private key bytes
+
+        Returns:
+            bytes: Serialized private key
+        """
+        return priv_key_bytes
 
     @staticmethod
     def __RetryData(ir_bytes: bytes,
