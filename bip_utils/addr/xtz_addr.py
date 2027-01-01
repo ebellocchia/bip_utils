@@ -39,9 +39,9 @@ from bip_utils.utils.crypto import Blake2b160
 class XtzAddrPrefixes(Enum):
     """Enumerative for Tezos address prefixes."""
 
-    TZ1 = b"\x06\xa1\x9f"
-    TZ2 = b"\x06\xa1\xa1"
-    TZ3 = b"\x06\xa1\xa4"
+    TZ1 = b"\x06\xa1\x9f"    # ed25519
+    TZ2 = b"\x06\xa1\xa1"    # secp256k1
+    TZ3 = b"\x06\xa1\xa4"    # nist256p1
 
 
 class XtzAddrDecoder(IAddrDecoder):
@@ -115,7 +115,7 @@ class XtzAddrEncoder(IAddrEncoder):
 
         Raises:
             ValueError: If the public key is not valid
-            TypeError: If the public key is not ed25519 or the prefix is not a XtzAddrPrefixes enum
+            TypeError: If the public key curve does not match the prefix or the prefix is not a XtzAddrPrefixes enum
         """
 
         # Get and check prefix
@@ -123,11 +123,17 @@ class XtzAddrEncoder(IAddrEncoder):
         if not isinstance(prefix, XtzAddrPrefixes):
             raise TypeError("Address type is not an enumerative of XtzAddrPrefixes")
 
-        # Get public key
-        pub_key_obj = AddrKeyValidator.ValidateAndGetEd25519Key(pub_key)
+        # Get public key, the curve depends on the prefix
+        if prefix == XtzAddrPrefixes.TZ1:
+            # The first byte of ed25519 keys is not part of the key
+            pub_key_bytes = AddrKeyValidator.ValidateAndGetEd25519Key(pub_key).RawCompressed().ToBytes()[1:]
+        elif prefix == XtzAddrPrefixes.TZ2:
+            pub_key_bytes = AddrKeyValidator.ValidateAndGetSecp256k1Key(pub_key).RawCompressed().ToBytes()
+        else:
+            pub_key_bytes = AddrKeyValidator.ValidateAndGetNist256p1Key(pub_key).RawCompressed().ToBytes()
 
         # Compute Blake2b and encode in base58 with checksum
-        blake_bytes = Blake2b160.QuickDigest(pub_key_obj.RawCompressed().ToBytes()[1:])
+        blake_bytes = Blake2b160.QuickDigest(pub_key_bytes)
 
         return Base58Encoder.CheckEncode(prefix.value + blake_bytes)
 
