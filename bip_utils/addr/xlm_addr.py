@@ -30,7 +30,7 @@ from bip_utils.addr.addr_dec_utils import AddrDecUtils
 from bip_utils.addr.addr_key_validator import AddrKeyValidator
 from bip_utils.addr.iaddr_decoder import IAddrDecoder
 from bip_utils.addr.iaddr_encoder import IAddrEncoder
-from bip_utils.ecc import Ed25519PublicKey, IPublicKey
+from bip_utils.ecc import Ed25519PrivateKey, Ed25519PublicKey, IPrivateKey, IPublicKey
 from bip_utils.utils.crypto import XModemCrc
 from bip_utils.utils.misc import Base32Decoder, Base32Encoder, BytesUtils, IntegerUtils
 
@@ -87,7 +87,7 @@ class XlmAddrDecoder(IAddrDecoder):
             addr_type (XlmAddrTypes): Expected address type (default: public key)
 
         Returns:
-            bytes: Public key bytes
+            bytes: Public key bytes or private key bytes, depending on the address type
 
         Raises:
             ValueError: If the address encoding is not valid
@@ -115,11 +115,12 @@ class XlmAddrDecoder(IAddrDecoder):
 
         # Validate checksum
         AddrDecUtils.ValidateChecksum(payload_bytes, checksum_bytes, _XlmAddrUtils.ComputeChecksum)
-        # Validate public key
-        pub_key_bytes = payload_bytes[1:]
-        AddrDecUtils.ValidatePubKey(pub_key_bytes, Ed25519PublicKey)
+        # Validate key (a private key is not a curve point, so only its length matters)
+        key_bytes = payload_bytes[1:]
+        if addr_type == XlmAddrTypes.PUB_KEY:
+            AddrDecUtils.ValidatePubKey(key_bytes, Ed25519PublicKey)
 
-        return pub_key_bytes
+        return key_bytes
 
 
 class XlmAddrEncoder(IAddrEncoder):
@@ -130,13 +131,14 @@ class XlmAddrEncoder(IAddrEncoder):
 
     @override
     @staticmethod
-    def EncodeKey(pub_key: Union[bytes, IPublicKey],
+    def EncodeKey(pub_key: Union[bytes, IPublicKey, IPrivateKey],
                   **kwargs: Any) -> str:
         """
-        Encode a public key to Stellar address.
+        Encode a public key to Stellar address, or a private key to Stellar secret seed.
 
         Args:
-            pub_key (bytes or IPublicKey): Public key bytes or object
+            pub_key (bytes, IPublicKey or IPrivateKey): Public key bytes or object, or private key bytes or object
+                                                        if the address type is private key
 
         Other Parameters:
             addr_type (XlmAddrTypes): Address type (default: public key)
@@ -145,8 +147,9 @@ class XlmAddrEncoder(IAddrEncoder):
             str: Address string
 
         Raises:
-            ValueError: If the public key is not valid
-            TypeError: If the public key is not ed25519 or address type is not a XlmAddrTypes enum
+            ValueError: If the key is not valid
+            TypeError: If the key is not ed25519 or does not match the address type,
+                       or if the address type is not a XlmAddrTypes enum
         """
 
         # Get and check address type
@@ -154,9 +157,18 @@ class XlmAddrEncoder(IAddrEncoder):
         if not isinstance(addr_type, XlmAddrTypes):
             raise TypeError("Address type is not an enumerative of XlmAddrTypes")
 
-        # Get public key
-        pub_key_obj = AddrKeyValidator.ValidateAndGetEd25519Key(pub_key)
-        payload_bytes = IntegerUtils.ToBytes(addr_type) + pub_key_obj.RawCompressed().ToBytes()[1:]
+        # Get key
+        if addr_type == XlmAddrTypes.PRIV_KEY:
+            if isinstance(pub_key, bytes):
+                pub_key = Ed25519PrivateKey.FromBytes(pub_key)
+            elif not isinstance(pub_key, Ed25519PrivateKey):
+                raise TypeError("An ed25519 private key is required")
+            key_bytes = pub_key.Raw().ToBytes()
+        else:
+            if isinstance(pub_key, IPrivateKey):
+                raise TypeError("An ed25519 public key is required")
+            key_bytes = AddrKeyValidator.ValidateAndGetEd25519Key(pub_key).RawCompressed().ToBytes()[1:]
+        payload_bytes = IntegerUtils.ToBytes(addr_type) + key_bytes
 
         # Compute checksum
         checksum_bytes = _XlmAddrUtils.ComputeChecksum(payload_bytes)
