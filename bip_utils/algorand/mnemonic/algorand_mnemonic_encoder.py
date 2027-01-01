@@ -82,7 +82,7 @@ class AlgorandMnemonicEncoder(MnemonicEncoderBase):
         chksum_word_idx = AlgorandMnemonicUtils.ComputeChecksumWordIndex(entropy_bytes)
         # Convert entropy bytes to a list of word indexes
         word_indexes = AlgorandMnemonicUtils.ConvertBits(entropy_bytes, 8, 11)
-        # Cannot be None by converting bytes from 8-bit to 11-bit
+        # Only needed by mypy, it cannot be None by converting bytes from 8-bit to 11-bit
         assert word_indexes is not None
         # Get mnemonic
         return AlgorandMnemonic.FromList(self.__IndexesToWords(word_indexes + [chksum_word_idx]))

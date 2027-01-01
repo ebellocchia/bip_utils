@@ -92,7 +92,7 @@ class AlgorandMnemonicDecoder(MnemonicDecoderBase):
         word_indexes = [words_list.GetWordIdx(w) for w in words]
         # Get back entropy as list
         entropy_list = AlgorandMnemonicUtils.ConvertBits(word_indexes[:-1], 11, 8)
-        # Cannot be None if the number of words is valid (checked at the beginning)
+        # Only needed by mypy, it cannot be None if the number of words is valid (checked at the beginning)
         assert entropy_list is not None
         # The last byte only holds the padding bits of the last word, so it shall be zero
         # (like the official Algorand SDKs, otherwise different mnemonics decode to the same key)

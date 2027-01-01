@@ -197,6 +197,7 @@ class Monero:
         if self.IsWatchOnly():
             raise MoneroKeyError("Watch-only class has not a private spend key")
 
+        # Only needed by mypy, the private key cannot be None here
         assert isinstance(self.m_priv_skey, MoneroPrivateKey)
         return self.m_priv_skey
 

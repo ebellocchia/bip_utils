@@ -323,6 +323,7 @@ class Bip32Base(ABC):
         if self.IsPublicOnly():
             raise Bip32KeyError("Public-only deterministic keys have no private half")
 
+        # Only needed by mypy, the private key cannot be None here
         assert isinstance(self.m_priv_key, Bip32PrivateKey)
         return self.m_priv_key
 
@@ -464,6 +465,7 @@ class Bip32Base(ABC):
         Raises:
             Bip32KeyError: If the index results in an invalid key
         """
+        # Only needed by mypy, the private key cannot be None here
         assert self.m_priv_key is not None
 
         priv_key_bytes, chain_code_bytes = self._KeyDerivator().CkdPriv(self.m_priv_key,

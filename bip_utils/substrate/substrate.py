@@ -290,6 +290,7 @@ class Substrate:
         if self.IsPublicOnly():
             raise SubstrateKeyError("Public-only deterministic keys have no private half")
 
+        # Only needed by mypy, the private key cannot be None here
         assert isinstance(self.m_priv_key, SubstratePrivateKey)
         return self.m_priv_key
 
@@ -317,6 +318,7 @@ class Substrate:
         Returns:
             Substrate object: Substrate object
         """
+        # Only needed by mypy, the private key cannot be None here
         assert isinstance(self.m_priv_key, SubstratePrivateKey)
 
         ex_key_pair = (path_elem.ChainCode(), self.m_pub_key.RawCompressed().ToBytes(), self.m_priv_key.Raw().ToBytes())

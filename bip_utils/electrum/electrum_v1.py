@@ -142,6 +142,7 @@ class ElectrumV1:
         if self.IsPublicOnly():
             raise ValueError("Public-only deterministic keys have no private half")
 
+        # Only needed by mypy, the private key cannot be None here
         assert isinstance(self.m_priv_key, Secp256k1PrivateKey)
         return self.m_priv_key
 

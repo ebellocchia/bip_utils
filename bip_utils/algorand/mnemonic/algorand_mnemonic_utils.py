@@ -58,7 +58,7 @@ class AlgorandMnemonicUtils:
         # Compute checksum and convert it to 11-bit
         chksum = AlgorandMnemonicUtils.ComputeChecksum(data_bytes)
         chksum_11bit = AlgorandMnemonicUtils.ConvertBits(chksum, 8, 11)
-        # Cannot be None by converting bytes from 8-bit to 11-bit
+        # Only needed by mypy, it cannot be None by converting bytes from 8-bit to 11-bit
         assert chksum_11bit is not None
 
         return chksum_11bit[0]
