@@ -101,6 +101,25 @@ class MoneroMnemonicConst:
     # Total number of words
     WORDS_LIST_NUM: int = 1626
 
+    # German words that were missing the last letter up to version 2.14.1, still accepted when decoding
+    GERMAN_TRUNCATED_WORDS: Dict[str, str] = {
+        "Anba": "Anbau",
+        "Dammba": "Dammbau",
+        "Efe": "Efeu",
+        "Erzba": "Erzbau",
+        "Flachba": "Flachbau",
+        "Gebrä": "Gebräu",
+        "Kängur": "Känguru",
+        "Kan": "Kanu",
+        "Mauerba": "Mauerbau",
+        "Nestba": "Nestbau",
+        "Neuba": "Neubau",
+        "Pfa": "Pfau",
+        "Satzba": "Satzbau",
+        "Tageba": "Tagebau",
+        "Umba": "Umbau",
+    }
+
 
 class MoneroMnemonic(Mnemonic):
     """Monero mnemonic class (alias for Mnemonic)."""
