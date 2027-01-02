@@ -21,6 +21,7 @@
 """Module for Electrum v2 mnemonic generation."""
 
 # Imports
+import unicodedata
 from typing import Optional
 
 from bip_utils.bip.bip39 import Bip39MnemonicValidator
@@ -36,10 +37,33 @@ class ElectrumV2MnemonicUtilsConst:
 
     # HMAC key
     HMAC_KEY: bytes = b"Seed version"
+    # CJK range of the supported words lists (Electrum removes whitespaces between CJK characters)
+    CJK_RANGE: range = range(0x4E00, 0x9FFF + 1)
 
 
 class ElectrumV2MnemonicUtils:
     """Class container for Electrum v2 mnemonic utility functions."""
+
+    @staticmethod
+    def NormalizeMnemonic(mnemonic: Mnemonic) -> str:
+        """
+        Normalize the specified mnemonic like Electrum does before computing the seed version and the seed.
+        Accents are removed and words made of CJK characters are not separated by whitespaces.
+
+        Args:
+            mnemonic (Mnemonic): Mnemonic
+
+        Returns:
+            str: Normalized mnemonic
+        """
+        words = ["".join(c for c in unicodedata.normalize("NFKD", w.lower()) if not unicodedata.combining(c))
+                 for w in mnemonic.ToList()]
+        mnemonic_str = words[0] if words else ""
+        for prev_word, word in zip(words, words[1:]):
+            is_cjk = (ord(prev_word[-1]) in ElectrumV2MnemonicUtilsConst.CJK_RANGE
+                      and ord(word[0]) in ElectrumV2MnemonicUtilsConst.CJK_RANGE)
+            mnemonic_str += word if is_cjk else " " + word
+        return mnemonic_str
 
     @staticmethod
     def IsValidMnemonic(mnemonic: Mnemonic,
@@ -84,7 +108,8 @@ class ElectrumV2MnemonicUtils:
         Returns:
             bool: True if valid, false otherwise
         """
-        h = HmacSha512.QuickDigest(ElectrumV2MnemonicUtilsConst.HMAC_KEY, mnemonic.ToStr())
+        h = HmacSha512.QuickDigest(ElectrumV2MnemonicUtilsConst.HMAC_KEY,
+                                   ElectrumV2MnemonicUtils.NormalizeMnemonic(mnemonic))
         for mnemonic_type in ElectrumV2MnemonicTypes:
             if BytesUtils.ToHexString(h).startswith(ElectrumV2MnemonicConst.TYPE_TO_PREFIX[mnemonic_type]):
                 return True
@@ -103,5 +128,6 @@ class ElectrumV2MnemonicUtils:
         Returns:
             bool: True if valid, false otherwise
         """
-        h = HmacSha512.QuickDigest(ElectrumV2MnemonicUtilsConst.HMAC_KEY, mnemonic.ToStr())
+        h = HmacSha512.QuickDigest(ElectrumV2MnemonicUtilsConst.HMAC_KEY,
+                                   ElectrumV2MnemonicUtils.NormalizeMnemonic(mnemonic))
         return BytesUtils.ToHexString(h).startswith(ElectrumV2MnemonicConst.TYPE_TO_PREFIX[mnemonic_type])
