@@ -1,3 +1,44 @@
+# 2.15.0
+
+- **Breaking changes**:
+  - `XtzAddrEncoder` and `MvrkAddrEncoder` now require secp256k1 public keys for `TZ2`/`MV2` and nist256p1 public keys for `TZ3`/`MV3`, instead of ed25519 public keys for all the prefixes.
+    Ed25519 public keys are rejected with these prefixes (`TypeError` for key objects, `ValueError` for bytes), since they were encoded to addresses whose funds cannot be spent. `TZ1` and `MV1` are not affected.
+  - DigiByte WIF and P2SH net versions now match DigiByte Core (`0x80` instead of `0x9e` for WIF, `0x3f` instead of `0x16` for P2SH).
+    DigiByte WIFs exported by previous versions are no longer decoded with the DigiByte configuration.
+    To decode or encode them, pass the old net version `b"\x9e"` to `WifDecoder.Decode` or `WifEncoder.Encode`. Keys and addresses are not affected.
+  - TON mnemonics with passphrase now match `ton-crypto`, by performing the same checks (`mnemonicValidate`/`mnemonicNew`).
+    `TonMnemonicValidator` (and so `TonSeedGenerator`) accepted a passphrase mnemonic with any passphrase, and `TonMnemonicGenerator` generated passphrase mnemonics that `ton-crypto` rejects.
+    Most mnemonics generated with a passphrase by versions 2.11.0 to 2.14.1 are no longer valid, so `TonSeedGenerator` raises `ValueError` for them.
+    Since they are not valid in `ton-crypto` either, use version 2.14.1 to derive the keys from them and move any funds to a new wallet. Mnemonics without passphrase are not affected.
+- Add support for DigiByte for BIP-0049 and BIP-0084 (`Bip49Coins.DIGIBYTE`, `Bip84Coins.DIGIBYTE`).
+- Add support for Mazacoin for BIP-0044, BIP-0049 and BIP-0084 (`Bip44Coins.MAZACOIN`, `Bip49Coins.MAZACOIN`, `Bip84Coins.MAZACOIN` and the related test nets).
+- Add `TezosTaquitoBip32Secp256k1` and `TezosTaquitoBip32Nist256p1` to derive the keys of Tezos *tz2*/*tz3* addresses (and Mavryk *mv2*/*mv3*) like the Taquito library, which is different from BIP-0032 when a private key starts with a zero byte.
+- Fix `P2WPKHAddrDecoder` accepting P2WSH addresses (i.e. 32-byte witness programs), which were decoded to 32 bytes instead of being rejected with `ValueError`.
+- Fix `SplToken` raising `ValueError` for token mints that are PDAs (e.g. Wormhole wrapped tokens), since they are not valid ed25519 public keys.
+- Fix `XlmAddrEncoder` and `XlmAddrDecoder` validating Stellar secret seeds (`XlmAddrTypes.PRIV_KEY`) as public keys, so about half of them were rejected with `ValueError`.
+  `XlmAddrEncoder` now accepts `Ed25519PrivateKey` objects for `XlmAddrTypes.PRIV_KEY`, and raises `TypeError` for public key objects (they were encoded to a string that is not the secret seed of the account).
+- Fix private keys being kept in memory after deleting the objects containing them, because of the `lru_cache` shared by all the objects of a class.
+  The results are now cached inside each object, so they are released together with it. This also makes the cache effective when using a lot of objects.
+- Fix `CardanoByronLegacy`, `ElectrumV2Standard` and `ElectrumV2Segwit` raising `TypeError` for `Bip32KeyIndex` objects, and `CardanoByronLegacy` rejecting integers that are already hardened.
+- Fix `Substrate.FromPublicKey` and `Substrate.FromPrivateKey` raising `AssertionError` for keys that are `None` (now `SubstrateKeyError`) and for public keys of a wrong type, e.g. strings (now `TypeError`).
+- Fix `SS58Decoder` accepting strings with a reserved first byte (128..255), which were decoded to a format and data bytes that encode to a different string.
+- Fix `SS58Decoder` raising `IndexError` instead of `ValueError` for strings too short to contain the format.
+- Fix `Base58XmrDecoder` accepting blocks whose value doesn't fit into the block size, which were decoded to the same bytes of the valid block (and so accepted by `XmrAddrDecoder` as the same address).
+- Fix `AdaByronAddrDecoder` raising `TypeError` instead of `ValueError` for addresses with unexpected CBOR item types.
+- Fix `FilSecp256k1AddrDecoder` raising `IndexError` instead of `ValueError` for addresses with nothing after the prefix.
+- Fix `Bech32Decoder` rejecting strings with an empty data part (e.g. the BIP-0173 test vector `A12UEL5L`), which are valid and produced by `Bech32Encoder`.
+- Fix `AlgorandMnemonicDecoder` accepting mnemonics with nonzero padding bits in the last entropy word, which were decoded to the same entropy of the valid mnemonic (rejected by the official Algorand SDKs).
+- Fix `NanoAddrDecoder` rejecting addresses with the legacy `xrb_` prefix, which are still valid (`NanoAddrEncoder` keeps using the `nano_` prefix).
+- Fix `Bip32PathParser` and `SubstratePath` handling of path elements with numeric characters that are not ASCII digits (e.g. `²`, `٣`).
+  `Bip32PathParser` raised `ValueError` instead of `Bip32PathError` or accepted them as numbers, now it always raises `Bip32PathError`.
+  `SubstratePath` raised `ValueError` or encoded them as integers, now they are encoded as strings like *polkadot.js* and *sp-core* (different chain code for elements with non-ASCII decimal digits).
+- Fix `Bip32PathParser` accepting hardened path elements whose index is already hardened (e.g. `2147483648'`), which were silently parsed as a different index (e.g. `0'`).
+- Fix `MoneroMnemonicDecoder` accepting mnemonics whose word triples encode a value that doesn't fit into 4 bytes, which were decoded to entropy with an invalid length.
+- Fix `MoneroPolyseedMnemonicDecoder` accepting mnemonics with the reserved feature bit set (rejected by the reference *polyseed* implementation).
+- Fix `XmrIntegratedAddrDecoder` accepting addresses without a payment ID, which were decoded without checking the expected payment ID.
+- Fix `TonSeedGenerator` generating a seed different from `ton-crypto` for mnemonics with upper case letters or extra whitespaces.
+  The mnemonic was validated after normalization, but the seed was computed from the string as it was given.
+
 # 2.14.1
 
 - Update dependencies for Python 3.14.
